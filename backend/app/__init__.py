@@ -1,5 +1,5 @@
 """
-Serendib Escapes Travel Agency Backend Application Package.
+Ceylon Asiri Travel Agency Backend Application Package.
 """
 
 __version__ = "1.0.0"

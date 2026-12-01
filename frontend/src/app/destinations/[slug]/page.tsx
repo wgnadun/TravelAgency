@@ -30,6 +30,8 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
             <Heading title={`About ${destination.name}`} />
             <p className="leading-relaxed text-stone-600">{destination.description}</p>
             <p className="mt-4 text-sm text-stone-700"><strong>Best time to visit:</strong> {destination.bestTime}</p>
+            <p className="mt-1 text-sm text-stone-700"><strong>Suggested stay:</strong> {destination.stay}</p>
+            <p className="mt-1 text-sm text-stone-700"><strong>Ideal for:</strong> {destination.idealFor.join(", ")}</p>
           </div>
           <aside className="space-y-5 rounded-2xl border border-stone-200 bg-stone-50 p-6">
             <h2 className="font-display text-lg font-medium">Highlights</h2>

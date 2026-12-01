@@ -75,6 +75,73 @@
   }
 }
 
+/* ---------- Island map ---------- */
+
+.island-map {
+  width: min(100%, 28rem, calc((100svh - 140px) * var(--map-ratio, 0.57)));
+}
+
+.map-pin {
+  cursor: pointer;
+  transition:
+    opacity 0.35s ease,
+    scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* With a mouse, places appear when the visitor moves over the map. */
+@media (hover: hover) {
+  .map-pin {
+    opacity: 0;
+    scale: 0.3;
+  }
+
+  .island-map:hover .map-pin,
+  .island-map:focus-within .map-pin,
+  .map-pin[data-active="true"] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .map-hint {
+    transition: opacity 0.35s ease;
+  }
+
+  .island-map:hover .map-hint,
+  .island-map:has([data-active="true"]) .map-hint {
+    opacity: 0;
+  }
+}
+
+@media (hover: none) {
+  .map-hint {
+    display: none;
+  }
+}
+
+.map-bubble {
+  animation: bubble 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes bubble {
+  from { opacity: 0; scale: 0.7; }
+}
+
+/* The card reached from the map pulses briefly. */
+[id^="destination-"] {
+  scroll-margin-top: 90px;
+  outline: none;
+}
+
+[data-highlight] .card-media {
+  animation: spotlight 0.8s ease-in-out 3;
+  outline: 3px solid var(--color-gold-400);
+  outline-offset: 4px;
+}
+
+@keyframes spotlight {
+  50% { box-shadow: 0 0 0 12px rgb(227 180 88 / 0.35); }
+}
+
 /* ---------- Dropdowns ---------- */
 
 /* All browsers: brand chevron on the closed control. */

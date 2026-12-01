@@ -17,7 +17,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="REST API backend for Serendib Escapes - Inbound luxury travel agency for Sri Lanka.",
+    description="REST API backend for Ceylon Asiri - Inbound luxury travel agency for Sri Lanka.",
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     docs_url="/docs",
     redoc_url="/redoc",

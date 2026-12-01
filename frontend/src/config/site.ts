@@ -1,6 +1,7 @@
 export const siteConfig = {
-  name: "Thaprobana Globe Tours",
-  tagline: "Curated Journeys Across Sri Lanka",
+  name: "Ceylon Asiri",
+  tagline: "Authentic Island Journeys",
+  slogan: "Experience the Wonders of Ceylon",
   description:
     "Bespoke private tours, wildlife safaris, cultural journeys, and luxury wellness retreats in Sri Lanka. Tailor-made itineraries with private chauffeur guides and 24/7 concierge.",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://serendibescapes.com",

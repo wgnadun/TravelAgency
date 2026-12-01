@@ -3,6 +3,7 @@
 import * as React from "react";
 import { LayoutGrid, List, Search } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { JUMP_EVENT, scrollToCard } from "@/lib/jump-to-destination";
 import { cn } from "@/lib/utils";
 import { CardGrid, ContentCard, type CardData } from "./content-card";
 
@@ -29,12 +30,15 @@ export function Explorer({
   initial = {},
   noun,
   durationSort = false,
+  overlap = true,
 }: {
   items: ExplorerItem[];
   filters: ExplorerFilter[];
   initial?: Record<string, string>;
   noun: string;
   durationSort?: boolean;
+  /** Pull the search bar up over the section above. */
+  overlap?: boolean;
 }) {
   const [query, setQuery] = React.useState(initial.q ?? "");
   const [selected, setSelected] = React.useState<Record<string, string>>(() =>
@@ -44,6 +48,31 @@ export function Explorer({
   );
   const [sort, setSort] = React.useState("featured");
   const [layout, setLayout] = React.useState<"grid" | "list">("grid");
+
+  // A card chosen on the map may be filtered out, so clear filters before scrolling.
+  const [target, setTarget] = React.useState<{ slug: string } | null>(null);
+  React.useEffect(() => {
+    const jump = (slug: string) => {
+      setQuery("");
+      setSelected(Object.fromEntries(filters.map((f) => [f.name, ""])));
+      setTarget({ slug });
+    };
+    const onJump = (e: Event) => jump((e as CustomEvent<string>).detail);
+    window.addEventListener(JUMP_EVENT, onJump);
+
+    // Arriving from the map on another page: wait for the page transition first.
+    const requested = new URLSearchParams(window.location.search).get("place");
+    const timer = requested ? window.setTimeout(() => jump(requested), 600) : undefined;
+
+    return () => {
+      window.removeEventListener(JUMP_EVENT, onJump);
+      window.clearTimeout(timer);
+    };
+  }, [filters]);
+
+  React.useEffect(() => {
+    if (target) scrollToCard(target.slug);
+  }, [target]);
 
   const needle = query.trim().toLowerCase();
   const results = items.filter(
@@ -61,9 +90,9 @@ export function Explorer({
   };
 
   return (
-    <section className="bg-sand pb-20">
+    <section className={cn("bg-sand pb-20", !overlap && "pt-24")}>
       <Container>
-        <div className="relative z-10 -mt-12 grid md:-mt-28 gap-3 rounded-xl bg-white p-4 shadow-xl sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
+        <div className={cn("relative z-10 grid gap-3 rounded-xl bg-white p-4 shadow-xl sm:grid-cols-2 sm:p-5 lg:grid-cols-4", overlap && "-mt-12 md:-mt-28")}>
           <label className={cn("relative block sm:col-span-2", filters.length === 1 && "lg:col-span-3")}>
             <span className="sr-only">Search {noun}</span>
             <Search className="absolute left-4 top-4 h-4 w-4 text-brand-500" />

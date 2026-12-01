@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Luxury Sri Lanka Tours & Bespoke Journeys`,
+    default: `${siteConfig.name} | Authentic Island Journeys in Sri Lanka`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "Sri Lanka Wildlife Safari",
     "Cultural Triangle Sri Lanka",
     "Private Chauffeur Sri Lanka",
-    "Thaprobana Globe Tours",
+    "Ceylon Asiri",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    title: `${siteConfig.name} | Luxury Sri Lanka Tours & Bespoke Journeys`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
     siteName: siteConfig.name,
   },

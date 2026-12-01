@@ -1,4 +1,4 @@
-# Serendib Escapes - Travel Agency Web Application
+# Ceylon Asiri - Travel Agency Web Application
 
 A production-ready full-stack monorepo for a premium inbound Sri Lankan tourism and luxury travel company.
 

@@ -18,6 +18,13 @@ export default function AboutPage() {
       <Band>
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div className="space-y-4 text-sm sm:text-base leading-relaxed text-stone-600">
+            <Image
+              src="/brand/logo-black.png"
+              alt={`${siteConfig.name} logo`}
+              width={900}
+              height={236}
+              className="h-auto w-full max-w-xs"
+            />
             <Heading title="Who we are" />
             <p>
               At {siteConfig.name}, we believe travel is the greatest teacher. Based in Sri Lanka, we specialise in

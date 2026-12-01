@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Compass, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { SocialLinks } from "@/components/common/social-icons";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/container";
@@ -33,12 +34,13 @@ export function Footer() {
     <footer className="bg-brand-950 text-white/70">
       <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
-          <div className="flex items-center gap-3 text-white">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold-300/60 text-gold-300">
-              <Compass className="h-6 w-6 stroke-[1.5]" />
-            </span>
-            <span className="font-display text-lg font-medium tracking-wide">{siteConfig.name}</span>
-          </div>
+          <Image
+            src="/brand/logo-white.png"
+            alt={`${siteConfig.name}: ${siteConfig.tagline}. ${siteConfig.slogan}`}
+            width={900}
+            height={216}
+            className="h-auto w-full max-w-72"
+          />
           <p className="text-sm leading-relaxed">{siteConfig.description}</p>
           <p className="text-xs text-gold-300">SLTDA License: {contact.sltdaLicense}</p>
           <div className="pt-2">

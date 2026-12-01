@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { IslandMap } from "@/components/common/island-map";
 import { CardGrid, ContentCard } from "@/components/common/content-card";
 import { Band, CtaBand, Heading, primaryLink } from "@/components/common/blocks";
 import { Experiences } from "@/components/home/experiences";
@@ -65,6 +66,8 @@ export default function HomePage() {
         </p>
       </Band>
 
+      <IslandMap />
+
       <Band className="bg-sand">
         <Heading center title="Featured journeys" intro="Starting points we can shape around you." />
         <CardGrid>
@@ -89,7 +92,7 @@ export default function HomePage() {
           <div>
             <h2 className="font-display text-3xl text-brand-950 sm:text-4xl">A journey with purpose</h2>
             <p className="mt-5 leading-relaxed text-stone-600">
-              At Thaprobana Globe Tours, we believe travel is the greatest teacher. Based in Sri Lanka, we specialise in
+              At Ceylon Asiri, we believe travel is the greatest teacher. Based in Sri Lanka, we specialise in
               bridging the gap between standard tourism and meaningful immersion. Whether it&apos;s academic, social
               contribution, or adrenaline fuelled discovery, we design every itinerary with a focus on quality and purpose.
             </p>

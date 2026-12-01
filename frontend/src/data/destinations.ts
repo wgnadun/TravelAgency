@@ -9,12 +9,21 @@ export interface Destination {
   description: string;
   highlights: string[];
   bestTime: string;
+  /** Suggested length of stay. */
+  stay: string;
+  idealFor: string[];
+  lat: number;
+  lon: number;
   image?: ImageKey;
 }
 
 export const destinations: Destination[] = [
   {
     slug: "sigiriya",
+    stay: "2 nights",
+    idealFor: ["History", "Views"],
+    lat: 7.957,
+    lon: 80.76,
     name: "Sigiriya",
     region: "Cultural Triangle",
     tagline: "The Lion Rock fortress",
@@ -26,6 +35,10 @@ export const destinations: Destination[] = [
   },
   {
     slug: "kandy",
+    stay: "1–2 nights",
+    idealFor: ["Culture", "Temples"],
+    lat: 7.291,
+    lon: 80.634,
     name: "Kandy",
     region: "Hill Country",
     tagline: "The last royal capital",
@@ -37,6 +50,10 @@ export const destinations: Destination[] = [
   },
   {
     slug: "ella",
+    stay: "2 nights",
+    idealFor: ["Hiking", "Scenery"],
+    lat: 6.867,
+    lon: 81.047,
     name: "Ella",
     region: "Hill Country",
     tagline: "Tea slopes and the Nine Arch Bridge",
@@ -48,6 +65,10 @@ export const destinations: Destination[] = [
   },
   {
     slug: "nuwara-eliya",
+    stay: "1–2 nights",
+    idealFor: ["Tea", "Cool climate"],
+    lat: 6.95,
+    lon: 80.789,
     name: "Nuwara Eliya",
     region: "Hill Country",
     tagline: "Tea country and Horton Plains",
@@ -59,6 +80,10 @@ export const destinations: Destination[] = [
   },
   {
     slug: "galle",
+    stay: "1–2 nights",
+    idealFor: ["Heritage", "Strolling"],
+    lat: 6.032,
+    lon: 80.217,
     name: "Galle",
     region: "Southern Coast",
     tagline: "A living Dutch fort",
@@ -70,6 +95,10 @@ export const destinations: Destination[] = [
   },
   {
     slug: "mirissa",
+    stay: "2–3 nights",
+    idealFor: ["Beach", "Whale watching"],
+    lat: 5.948,
+    lon: 80.458,
     name: "Mirissa",
     region: "Southern Coast",
     tagline: "Beaches and whale watching",
@@ -81,6 +110,10 @@ export const destinations: Destination[] = [
   },
   {
     slug: "yala",
+    stay: "1–2 nights",
+    idealFor: ["Safari", "Birdlife"],
+    lat: 6.373,
+    lon: 81.502,
     name: "Yala National Park",
     region: "Wilds & National Parks",
     tagline: "Leopard country",
@@ -92,6 +125,10 @@ export const destinations: Destination[] = [
   },
   {
     slug: "minneriya",
+    stay: "1 night",
+    idealFor: ["Elephants", "Safari"],
+    lat: 8.034,
+    lon: 80.9,
     name: "Minneriya",
     region: "Wilds & National Parks",
     tagline: "The elephant gathering",
@@ -103,6 +140,10 @@ export const destinations: Destination[] = [
   },
   {
     slug: "trincomalee",
+    stay: "3 nights",
+    idealFor: ["Beach", "Snorkelling"],
+    lat: 8.587,
+    lon: 81.215,
     name: "Trincomalee",
     region: "Eastern Coast",
     tagline: "East-coast calm",
@@ -114,6 +155,10 @@ export const destinations: Destination[] = [
   },
   {
     slug: "colombo",
+    stay: "1 night",
+    idealFor: ["City life", "Food"],
+    lat: 6.927,
+    lon: 79.861,
     name: "Colombo",
     region: "Western Coast & Colombo",
     tagline: "The commercial capital",
