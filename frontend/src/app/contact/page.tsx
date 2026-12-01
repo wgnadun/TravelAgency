@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { PageHero } from "@/components/common/page-hero";
+import { Band, Heading } from "@/components/common/blocks";
+import { EnquiryForm } from "@/components/common/enquiry-form";
+import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description: `Contact ${siteConfig.name} by form, phone, email or WhatsApp.`,
+};
+
+export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
+  const { interest } = await searchParams;
+  const initialInterest = typeof interest === "string" ? interest.slice(0, 255) : "";
+  const { contact } = siteConfig;
+  const row = "flex gap-3";
+  const icon = "mt-0.5 h-5 w-5 shrink-0 text-[#993A24]";
+
+  return (
+    <>
+      <PageHero eyebrow="Contact us" title="Let's talk about your trip" image="beach" />
+      <Band>
+        <div className="grid items-start gap-10 lg:grid-cols-3">
+          <div className="space-y-4 text-sm text-stone-700">
+            <Heading title="Reach us" />
+            <p className={row}><MapPin className={icon} />{contact.address.street}, {contact.address.city}, {contact.address.country}</p>
+            <div className={row}>
+              <Phone className={icon} />
+              <ul>{contact.phones.map((p) => <li key={p}><a href={`tel:${p.replace(/\s+/g, "")}`}>{p}</a></li>)}</ul>
+            </div>
+            <p className={row}><Mail className={icon} /><a href={`mailto:${contact.email}`} className="break-all">{contact.email}</a></p>
+            <p className={row}><MessageCircle className={icon} /><a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
+            <p className={row}><Clock className={icon} />{contact.operatingHours}</p>
+          </div>
+          <div className="lg:col-span-2">
+            <EnquiryForm key={initialInterest} interest={initialInterest} />
+          </div>
+        </div>
+      </Band>
+    </>
+  );
+}

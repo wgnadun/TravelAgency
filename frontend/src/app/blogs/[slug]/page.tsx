@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PageHero } from "@/components/common/page-hero";
+import { Band, CtaBand } from "@/components/common/blocks";
+import { getPost, posts } from "@/data/posts";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return posts.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/blogs/[slug]">): Promise<Metadata> {
+  const post = getPost((await params).slug);
+  return { title: post?.title, description: post?.excerpt };
+}
+
+export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]">) {
+  const post = getPost((await params).slug);
+  if (!post) notFound();
+
+  return (
+    <>
+      <PageHero eyebrow={post.category} title={post.title} intro={post.excerpt} image={post.image} />
+      <Band>
+        <article className="mx-auto max-w-3xl space-y-8">
+          {post.sections.map((s) => (
+            <section key={s.heading}>
+              <h2 className="font-serif text-2xl font-bold text-stone-900">{s.heading}</h2>
+              <p className="mt-2 leading-relaxed text-stone-600">{s.body}</p>
+            </section>
+          ))}
+          <Link href="/blogs" className="text-sm font-semibold text-[#993A24]">← All articles</Link>
+        </article>
+      </Band>
+      <CtaBand />
+    </>
+  );
+}
