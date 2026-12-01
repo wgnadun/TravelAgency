@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ReviewsPage() {
   return (
     <>
-      <PageHero eyebrow="Reviews" title="Guest testimonials" image="beach" />
+      <PageHero title="Guest testimonials" image="beach" />
       <Band>
         {reviews.length === 0 ? (
           <div className="mx-auto max-w-xl text-center">

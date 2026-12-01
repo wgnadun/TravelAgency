@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About us" title="More than a destination, a journey with purpose." image="train" />
+      <PageHero title="More than a destination, a journey with purpose." image="train" />
       <Band>
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div className="space-y-4 text-sm sm:text-base leading-relaxed text-stone-600">

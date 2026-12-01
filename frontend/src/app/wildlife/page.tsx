@@ -16,7 +16,7 @@ export default function WildlifePage() {
 
   return (
     <>
-      <PageHero eyebrow="Wildlife & safari" title="Meet the wild side of the island" image="elephants" />
+      <PageHero title="Meet the wild side of the island" image="tusker" />
       <Band>
         <Heading title="Parks and expeditions" intro="Sightings are never guaranteed, but good timing and patient guides make a real difference." />
         <CardGrid>

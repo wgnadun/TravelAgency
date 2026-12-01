@@ -1,235 +1,101 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Search } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { SocialFloatingBar } from "@/components/common/social-floating-bar";
 import { CardGrid, ContentCard } from "@/components/common/content-card";
-import { Band, CtaBand, Heading } from "@/components/common/blocks";
+import { Band, CtaBand, Heading, primaryLink } from "@/components/common/blocks";
+import { Hero } from "@/components/home/hero";
+import { Moments } from "@/components/home/moments";
 import { destinations } from "@/data/destinations";
+import { durations, travelStyles } from "@/data/filters";
+import { images } from "@/data/images";
 import { packages } from "@/data/tours";
-import {
-  MapPin,
-  UserCheck,
-  Coins,
-  Footprints,
-  Star,
-  ArrowRight,
-} from "lucide-react";
+
+const featuredPlaces = ["sigiriya", "ella", "mirissa"].map((slug) => destinations.find((d) => d.slug === slug)!);
+
+const field = "mt-1 w-full bg-transparent text-sm text-stone-800 focus:outline-none";
+const fieldBox = "block px-4 py-2 md:border-r md:border-stone-200";
+const fieldLabel = "block text-xs font-semibold text-brand-900";
 
 export default function HomePage() {
-  const strengths = [
-    {
-      title: "CUSTOMIZED HOLIDAY SOLUTIONS",
-      icon: MapPin,
-    },
-    {
-      title: "FRIENDLY TEAM OF EXPERT TRAVEL CONSULTANTS",
-      icon: UserCheck,
-    },
-    {
-      title: "COMPETITIVE PRICING",
-      icon: Coins,
-    },
-    {
-      title: "ACCESS TO UNIQUE EXPERIENCES",
-      icon: Footprints,
-    },
-    {
-      title: "PREMIUM SERVICE",
-      icon: Star,
-    },
-  ];
-
   return (
-    <div className="relative min-h-screen bg-white text-stone-900 selection:bg-amber-800 selection:text-white">
-      {/* ========================================================= */}
-      {/* 1. HERO SECTION (Sigiriya Panoramic Aerial Landscape) */}
-      {/* ========================================================= */}
-      <section className="relative w-full h-[480px] sm:h-[580px] md:h-[650px] lg:h-[720px] overflow-hidden bg-stone-900">
-        {/* Full-width Hero Image */}
-        <Image
-          src="/images/sigiriya_hero.jpg"
-          alt="Aerial panoramic view of Sigiriya Lion Rock Fortress, Sri Lanka"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+    <>
+      <Hero />
 
-        {/* Subtle cinematic gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+      <Container className="relative z-10 -mt-12 md:-mt-28 md:mb-8">
+        <form action="/packages" className="grid gap-2 rounded-2xl bg-white p-3 shadow-xl md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-center">
+          <label className={fieldBox}>
+            <span className={fieldLabel}>Search</span>
+            <input name="q" placeholder="Place or activity" className={field} />
+          </label>
+          <label className={fieldBox}>
+            <span className={fieldLabel}>Travel style</span>
+            <select name="style" className={field}>
+              <option value="">Any style</option>
+              {travelStyles.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+          <label className="block px-4 py-2">
+            <span className={fieldLabel}>Duration</span>
+            <select name="duration" className={field}>
+              <option value="">Any length</option>
+              {durations.map((d) => (
+                <option key={d}>{d}</option>
+              ))}
+            </select>
+          </label>
+          <button className={`${primaryLink} gap-2`}>
+            <Search className="h-4 w-4" /> Find tours
+          </button>
+        </form>
+      </Container>
 
-        <div className="absolute inset-x-0 bottom-20 sm:bottom-28 z-10 px-6 text-center text-white">
-          <h1 className="font-serif text-3xl sm:text-5xl font-extrabold drop-shadow-lg">Discover Sri Lanka your way</h1>
-          <p className="mt-2 text-sm sm:text-base drop-shadow">Private, tailor-made journeys across the island</p>
-        </div>
+      <Band>
+        <Heading center title="Where to go" intro="From a fortress above the forest to quiet southern bays." />
+        <CardGrid>
+          {featuredPlaces.map((d) => (
+            <ContentCard key={d.slug} href={`/destinations/${d.slug}`} title={d.name} eyebrow={d.region} description={d.tagline} image={d.image} />
+          ))}
+        </CardGrid>
+        <p className="mt-10 text-center">
+          <Link href="/destinations" className="text-sm font-semibold text-brand-700 underline underline-offset-4">View all destinations</Link>
+        </p>
+      </Band>
 
-        {/* Floating Left Social Bar */}
-        <SocialFloatingBar />
-
-        {/* Bottom soft transition into page background */}
-        <div className="absolute bottom-0 inset-x-0 h-16 sm:h-24 bg-gradient-to-t from-white via-white/40 to-transparent pointer-events-none" />
-      </section>
-
-      {/* ========================================================= */}
-      {/* 2. ABOUT US & STRENGTHS SECTION */}
-      {/* ========================================================= */}
-      <section className="relative py-12 md:py-20 lg:py-24 overflow-hidden bg-white">
-        {/* Subtle background nature silhouettes on the sides */}
-        <div className="absolute inset-y-0 left-0 w-48 opacity-[0.035] bg-[radial-gradient(ellipse_at_left,_var(--tw-gradient-stops))] from-emerald-900 to-transparent pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-64 opacity-[0.035] bg-[radial-gradient(ellipse_at_right,_var(--tw-gradient-stops))] from-amber-900 to-transparent pointer-events-none" />
-
-        <Container className="relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            
-            {/* ----------------- LEFT COLUMN: IMAGE COLLAGE & STRENGTHS ----------------- */}
-            <div className="lg:col-span-7 flex flex-col space-y-6">
-              
-              {/* Composite Collage Layout */}
-              <div className="relative grid grid-cols-12 gap-3.5 sm:gap-4 items-start">
-                
-                {/* Top-Left Floating Sambar Deer Thumbnail */}
-                <div className="col-span-4 sm:col-span-3">
-                  <div className="relative aspect-square w-full rounded-2xl overflow-hidden shadow-md border-2 border-white hover:scale-102 transition-transform duration-300">
-                    <Image
-                      src="/images/sambar_deer.jpg"
-                      alt="Wild Sambar Deer at Horton Plains"
-                      fill
-                      sizes="(max-width: 768px) 30vw, 15vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* Main Center Wide Elephants Image */}
-                <div className="col-span-8 sm:col-span-9">
-                  <div className="relative aspect-[16/10] w-full rounded-3xl overflow-hidden shadow-xl border-4 border-white hover:scale-101 transition-transform duration-300">
-                    <Image
-                      src="/images/elephants.jpg"
-                      alt="Herd of wild Asian elephants in Minneriya National Park, Sri Lanka"
-                      fill
-                      sizes="(max-width: 768px) 70vw, 40vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* Bottom Row: Beach and Ella Nine Arch Bridge */}
-                <div className="col-span-7 sm:col-span-8">
-                  {/* Space reserved for overlapping strengths card */}
-                </div>
-
-                <div className="col-span-5 sm:col-span-4 -mt-10 sm:-mt-16 flex flex-col space-y-3.5 z-20">
-                  {/* Tropical Beach Card */}
-                  <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden shadow-lg border-2 border-white hover:scale-102 transition-transform duration-300">
-                    <Image
-                      src="/images/beach.jpg"
-                      alt="Southern Sri Lanka tropical beach with traditional fishing boats"
-                      fill
-                      sizes="(max-width: 768px) 40vw, 20vw"
-                      className="object-cover"
-                    />
-                  </div>
-
-                  {/* Ella Scenic Train Card */}
-                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden shadow-lg border-2 border-white hover:scale-102 transition-transform duration-300">
-                    <Image
-                      src="/images/ella_train.jpg"
-                      alt="Nine Arch Bridge with blue train in Ella Sri Lanka"
-                      fill
-                      sizes="(max-width: 768px) 40vw, 20vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Overlapping STRENGTHS Card */}
-              <div className="w-full bg-white rounded-3xl p-5 sm:p-7 shadow-xl border border-stone-200/80 -mt-16 sm:-mt-20 lg:-mt-24 relative z-30">
-                <div className="mb-5">
-                  <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-[#993A24]">
-                    STRENGTHS
-                  </span>
-                  <h3 className="text-stone-800 text-sm sm:text-base font-semibold mt-1">
-                    Your Gateway to the World, Your Guide to Sri Lanka.
-                  </h3>
-                </div>
-
-                {/* 5 Strengths Icons Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3">
-                  {strengths.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div
-                        key={item.title}
-                        className="flex flex-col items-center justify-between p-3 sm:p-3.5 rounded-xl bg-[#FDF6F0] border border-[#F6E1D3] hover:border-[#E8BCA0] hover:shadow-xs transition-all text-center min-h-[110px]"
-                      >
-                        <div className="w-9 h-9 rounded-lg bg-white shadow-2xs flex items-center justify-center text-[#B85D38] mb-2 shrink-0">
-                          <Icon className="h-5 w-5 stroke-[1.75]" />
-                        </div>
-                        <span className="text-[10px] leading-tight font-bold text-[#8B3A22] uppercase tracking-tight">
-                          {item.title}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-            </div>
-
-            {/* ----------------- RIGHT COLUMN: ABOUT US COPY ----------------- */}
-            <div className="lg:col-span-5 flex flex-col justify-center space-y-6 lg:pl-4">
-              
-              <div className="space-y-3">
-                <span className="inline-block text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-[#993A24]">
-                  ABOUT US
-                </span>
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-stone-900 leading-[1.15]">
-                  More than Just a Destination, <br />
-                  <span className="text-[#993A24]">A Journey with Purpose.</span>
-                </h2>
-              </div>
-
-              <p className="text-stone-600 text-sm sm:text-base leading-relaxed font-normal">
-                At Thaprobana Globe Tours, we believe travel is the greatest teacher. Based in Sri
-                Lanka, we specialise in bridging the gap between standard tourism and meaningful
-                immersion. Whether it&apos;s academic, social contribution, or adrenaline fueled
-                discovery, we design every itinerary with a focus on quality and purpose.
-              </p>
-
-              <div className="pt-2">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center justify-center px-7 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all duration-200 hover:opacity-95 hover:shadow-lg active:scale-95 bg-gradient-to-r from-[#993A24] via-[#AA4A30] to-[#BC593D] group"
-                >
-                  About Our Story
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </div>
-
-            </div>
-
-          </div>
-        </Container>
-      </section>
-
-      <Band className="bg-stone-50">
-        <Heading title="Featured packages" intro="Starting points we can shape around you." />
+      <Band className="bg-sand">
+        <Heading center title="Featured journeys" intro="Starting points we can shape around you." />
         <CardGrid>
           {packages.filter((p) => p.isFeatured).map((p) => (
             <ContentCard key={p.slug} href={`/packages/${p.slug}`} title={p.title} eyebrow={`${p.durationDays} days`} description={p.overview} image={p.image} linkLabel="View itinerary" />
           ))}
         </CardGrid>
+        <p className="mt-10 text-center">
+          <Link href="/packages" className="text-sm font-semibold text-brand-700 underline underline-offset-4">View all packages</Link>
+        </p>
       </Band>
-      <Band>
-        <Heading title="Popular destinations" />
-        <CardGrid>
-          {destinations.filter((d) => d.image).slice(0, 3).map((d) => (
-            <ContentCard key={d.slug} href={`/destinations/${d.slug}`} title={d.name} eyebrow={d.region} description={d.tagline} image={d.image} />
-          ))}
-        </CardGrid>
+
+      <Moments />
+
+      <Band className="bg-sand">
+        <div className="reveal grid items-center gap-12 lg:grid-cols-2">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+            <Image src={images.elephants.src} alt={images.elephants.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+          </div>
+          <div>
+            <h2 className="font-display text-3xl text-brand-950 sm:text-4xl">A journey with purpose</h2>
+            <p className="mt-5 leading-relaxed text-stone-600">
+              At Thaprobana Globe Tours, we believe travel is the greatest teacher. Based in Sri Lanka, we specialise in
+              bridging the gap between standard tourism and meaningful immersion. Whether it&apos;s academic, social
+              contribution, or adrenaline fuelled discovery, we design every itinerary with a focus on quality and purpose.
+            </p>
+            <Link href="/about" className={`${primaryLink} mt-8`}>About our story</Link>
+          </div>
+        </div>
       </Band>
+
       <CtaBand />
-    </div>
+    </>
   );
 }

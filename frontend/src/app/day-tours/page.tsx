@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function DayToursPage() {
   return (
     <>
-      <PageHero eyebrow="Day tours" title="Make a single day count" image="train" />
+      <PageHero title="Make a single day count" image="galleFort" />
       <Band>
         <CardGrid>
           {dayTours.map((t) => (

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/common/page-hero";
-import { CardGrid, ContentCard } from "@/components/common/content-card";
-import { Band, CtaBand, Heading } from "@/components/common/blocks";
+import { Explorer } from "@/components/common/explorer";
+import { CtaBand } from "@/components/common/blocks";
+import { durationBand, durations, travelStyles } from "@/data/filters";
 import { packages } from "@/data/tours";
 
 export const metadata: Metadata = {
@@ -9,18 +10,38 @@ export const metadata: Metadata = {
   description: "Multi-day private Sri Lanka tour packages, all customisable.",
 };
 
-export default function PackagesPage() {
+export default async function PackagesPage({ searchParams }: PageProps<"/packages">) {
+  const initial: Record<string, string> = {};
+  for (const [key, value] of Object.entries(await searchParams)) {
+    if (typeof value === "string") initial[key] = value.slice(0, 100);
+  }
+
+  const items = packages.map((p) => ({
+    href: `/packages/${p.slug}`,
+    title: p.title,
+    eyebrow: `${p.durationDays} days · ${p.category}`,
+    description: p.overview,
+    image: p.image,
+    linkLabel: "View itinerary",
+    order: p.durationDays,
+    tags: { style: p.category, duration: durationBand(p.durationDays) },
+    keywords: [...p.highlights, ...p.itinerary.map((d) => `${d.title} ${d.detail}`)].join(" "),
+  }));
+
   return (
     <>
-      <PageHero eyebrow="Packages" title="Private journeys across Sri Lanka" image="elephants" />
-      <Band>
-        <Heading title="Choose a starting point" intro="Every itinerary can be adjusted. Prices depend on dates, group size and hotels, so we quote each trip individually." />
-        <CardGrid>
-          {packages.map((p) => (
-            <ContentCard key={p.slug} href={`/packages/${p.slug}`} title={p.title} eyebrow={`${p.durationDays} days · ${p.category}`} description={p.overview} image={p.image} linkLabel="View itinerary" />
-          ))}
-        </CardGrid>
-      </Band>
+      <PageHero title="Private journeys across Sri Lanka" intro="Every itinerary can be adjusted. Prices depend on dates, group size and hotels, so we quote each trip individually." image="elephantFamily" />
+      <Explorer
+        key={JSON.stringify(initial)}
+        noun="packages"
+        items={items}
+        initial={initial}
+        durationSort
+        filters={[
+          { name: "style", label: "All travel styles", options: travelStyles },
+          { name: "duration", label: "Any length", options: durations },
+        ]}
+      />
       <CtaBand />
     </>
   );

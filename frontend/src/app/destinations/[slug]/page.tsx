@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/common/page-hero";
 import { Band, CheckList, Heading, primaryLink } from "@/components/common/blocks";
+import { Related } from "@/components/common/related";
 import { destinations, getDestination } from "@/data/destinations";
 
 export const dynamicParams = false;
@@ -31,12 +32,21 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
             <p className="mt-4 text-sm text-stone-700"><strong>Best time to visit:</strong> {destination.bestTime}</p>
           </div>
           <aside className="space-y-5 rounded-2xl border border-stone-200 bg-stone-50 p-6">
-            <h2 className="font-serif text-lg font-bold">Highlights</h2>
+            <h2 className="font-display text-lg font-medium">Highlights</h2>
             <CheckList items={destination.highlights} />
             <Link href={`/contact?interest=${encodeURIComponent(destination.name)}`} className={primaryLink}>Enquire now</Link>
           </aside>
         </div>
       </Band>
+      <Related
+        title="Other places to consider"
+        items={[
+          ...destinations.filter((d) => d.slug !== destination.slug && d.region === destination.region),
+          ...destinations.filter((d) => d.region !== destination.region && d.image),
+        ]
+          .slice(0, 3)
+          .map((d) => ({ href: `/destinations/${d.slug}`, title: d.name, eyebrow: d.region, description: d.tagline, image: d.image }))}
+      />
     </>
   );
 }

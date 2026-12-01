@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ActivitiesPage() {
   return (
     <>
-      <PageHero eyebrow="Activities" title="Things to do in Sri Lanka" image="beach" />
+      <PageHero title="Things to do in Sri Lanka" image="stiltFishermen" />
       <Band>
         <CardGrid>
           {activities.map((a) => (

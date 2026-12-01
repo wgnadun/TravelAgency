@@ -3,6 +3,8 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/common/page-hero";
 import { Band, Heading } from "@/components/common/blocks";
 import { EnquiryForm } from "@/components/common/enquiry-form";
+import { SocialLinks } from "@/components/common/social-icons";
+import { Faq } from "@/components/home/faq";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -15,11 +17,11 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
   const initialInterest = typeof interest === "string" ? interest.slice(0, 255) : "";
   const { contact } = siteConfig;
   const row = "flex gap-3";
-  const icon = "mt-0.5 h-5 w-5 shrink-0 text-[#993A24]";
+  const icon = "mt-0.5 h-5 w-5 shrink-0 text-brand-700";
 
   return (
     <>
-      <PageHero eyebrow="Contact us" title="Let's talk about your trip" image="beach" />
+      <PageHero title="Let's talk about your trip" image="beach" />
       <Band>
         <div className="grid items-start gap-10 lg:grid-cols-3">
           <div className="space-y-4 text-sm text-stone-700">
@@ -32,12 +34,17 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             <p className={row}><Mail className={icon} /><a href={`mailto:${contact.email}`} className="break-all">{contact.email}</a></p>
             <p className={row}><MessageCircle className={icon} /><a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
             <p className={row}><Clock className={icon} />{contact.operatingHours}</p>
+            <div className="pt-4">
+              <h3 className="mb-3 font-display font-medium text-brand-950">Follow our journeys</h3>
+              <SocialLinks tone="light" />
+            </div>
           </div>
           <div className="lg:col-span-2">
             <EnquiryForm key={initialInterest} interest={initialInterest} />
           </div>
         </div>
       </Band>
+      <Faq />
     </>
   );
 }

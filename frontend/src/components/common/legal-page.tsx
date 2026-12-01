@@ -10,7 +10,7 @@ export function LegalPage({ title, sections }: { title: string; sections: [strin
         <div className="mx-auto max-w-3xl space-y-7">
           {sections.map(([heading, body]) => (
             <section key={heading}>
-              <h2 className="font-serif text-xl font-bold">{heading}</h2>
+              <h2 className="font-display text-xl font-medium">{heading}</h2>
               <p className="mt-2 text-sm leading-relaxed text-stone-600">{body}</p>
             </section>
           ))}

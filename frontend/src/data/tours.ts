@@ -44,7 +44,7 @@ export const packages: TourPackage[] = [
     durationDays: 7,
     overview: "Elephants, leopards and marine life across some of the island's finest wild places.",
     highlights: ["Minneriya elephant safari", "Yala leopard safari", "Whale watching in season"],
-    image: "elephants",
+    image: "elephantsPlaying",
     isFeatured: true,
     itinerary: days([
       ["Arrival and transfer to Sigiriya", "Settle in near the forest."],
@@ -80,7 +80,7 @@ export const packages: TourPackage[] = [
     durationDays: 6,
     overview: "Slow days between Galle's fort streets and the beaches of Mirissa and Tangalle.",
     highlights: ["Galle Fort walk", "Mirissa beach", "Seasonal whale watching", "Turtle conservation visit"],
-    image: "beach",
+    image: "stiltFishermen",
     itinerary: days([
       ["Arrival and transfer to Galle", "Check in inside or near the fort."],
       ["Galle", "Guided heritage walk and sunset on the ramparts."],
@@ -135,10 +135,10 @@ export interface DayTour {
 
 export const dayTours: DayTour[] = [
   { title: "Sigiriya & Dambulla", from: "Kandy", duration: "Full day", overview: "Climb the Lion Rock, explore the painted cave temples and stop for a village lunch.", image: "sigiriya" },
-  { title: "Galle Fort & South Coast", from: "Colombo", duration: "Full day", overview: "Take the expressway to Galle for a fort walk, the lighthouse and time by the sea.", image: "beach" },
-  { title: "Kandy Heritage Day", from: "Colombo", duration: "Full day", overview: "Visit the Temple of the Tooth, Peradeniya gardens and Kandy Lake." },
+  { title: "Galle Fort & South Coast", from: "Colombo", duration: "Full day", overview: "Take the expressway to Galle for a fort walk, the lighthouse and time by the sea.", image: "galleFort" },
+  { title: "Kandy Heritage Day", from: "Colombo", duration: "Full day", overview: "Visit the Temple of the Tooth, Peradeniya gardens and Kandy Lake. The Perahera pictured is held in July or August.", image: "perahera" },
   { title: "Colombo City Tour", from: "Colombo", duration: "Half day", overview: "Temples, Pettah market, colonial quarters and Galle Face Green." },
-  { title: "Minneriya Elephant Safari", from: "Sigiriya", duration: "Half day", overview: "An afternoon private jeep safari to watch wild elephant herds and birdlife.", image: "elephants" },
+  { title: "Minneriya Elephant Safari", from: "Sigiriya", duration: "Half day", overview: "An afternoon private jeep safari to watch wild elephant herds and birdlife.", image: "elephantFamily" },
   { title: "Ella Highlights", from: "Ella", duration: "Full day", overview: "Nine Arch Bridge, Little Adam's Peak and a tea estate.", image: "train" },
 ];
 

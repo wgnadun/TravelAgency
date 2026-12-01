@@ -27,11 +27,11 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
         <article className="mx-auto max-w-3xl space-y-8">
           {post.sections.map((s) => (
             <section key={s.heading}>
-              <h2 className="font-serif text-2xl font-bold text-stone-900">{s.heading}</h2>
+              <h2 className="font-display text-2xl font-medium text-stone-900">{s.heading}</h2>
               <p className="mt-2 leading-relaxed text-stone-600">{s.body}</p>
             </section>
           ))}
-          <Link href="/blogs" className="text-sm font-semibold text-[#993A24]">← All articles</Link>
+          <Link href="/blogs" className="text-sm font-semibold text-brand-700">← All articles</Link>
         </article>
       </Band>
       <CtaBand />

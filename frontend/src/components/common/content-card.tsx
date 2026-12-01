@@ -1,21 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Compass } from "lucide-react";
-import { images, type ImageKey } from "@/data/images";
+import { Mountain } from "lucide-react";
+import { getImage, type ImageKey } from "@/data/images";
+import { cn } from "@/lib/utils";
 
-function CardMedia({ image }: { image?: ImageKey }) {
+export interface CardData {
+  title: string;
+  eyebrow: string;
+  description: string;
+  image?: ImageKey;
+  href: string;
+  linkLabel?: string;
+}
+
+function CardMedia({ image, className }: { image?: ImageKey; className?: string }) {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-amber-800 via-amber-900 to-red-950">
+    <div className={cn("card-media relative overflow-hidden rounded-xl bg-brand-100 transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-2xl group-hover:shadow-brand-900/20", className)}>
       {image ? (
         <Image
-          src={images[image].src}
-          alt={images[image].alt}
+          src={getImage(image).src}
+          alt={getImage(image).alt}
+          style={{ objectPosition: getImage(image).position }}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover transition-transform duration-1000 group-hover:scale-110"
         />
       ) : (
-        <Compass aria-hidden className="absolute inset-0 m-auto h-12 w-12 text-amber-300/60" />
+        <Mountain aria-hidden className="absolute inset-0 m-auto h-10 w-10 stroke-1 text-brand-500/60" />
       )}
     </div>
   );
@@ -28,27 +39,18 @@ export function ContentCard({
   image,
   href,
   linkLabel = "View details",
-}: {
-  title: string;
-  eyebrow: string;
-  description: string;
-  image?: ImageKey;
-  href: string;
-  linkLabel?: string;
-}) {
+  layout = "grid",
+}: CardData & { layout?: "grid" | "list" }) {
+  const list = layout === "list";
   return (
-    <Link
-      href={href}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-shadow hover:shadow-lg"
-    >
-      <CardMedia image={image} />
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-[#993A24]">{eyebrow}</p>
-        <h3 className="mt-1 font-serif text-xl font-bold text-stone-900">{title}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-600">{description}</p>
-        <span className="mt-4 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#993A24]">
-          {linkLabel}
-          <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
+    <Link href={href} className={cn("reveal group flex flex-col gap-4", list && "sm:flex-row sm:items-center sm:gap-6")}>
+      <CardMedia image={image} className={cn("aspect-[4/3] w-full", list && "sm:w-64 sm:shrink-0")} />
+      <div className="flex-1">
+        <p className="text-xs text-stone-500">{eyebrow}</p>
+        <h3 className="mt-1 font-display text-xl text-brand-950">{title}</h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{description}</p>
+        <span className="mt-3 inline-block text-sm font-semibold text-brand-700 underline-offset-4 group-hover:underline">
+          {linkLabel} →
         </span>
       </div>
     </Link>
@@ -56,5 +58,5 @@ export function ContentCard({
 }
 
 export function CardGrid({ children }: { children: React.ReactNode }) {
-  return <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{children}</div>;
+  return <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{children}</div>;
 }

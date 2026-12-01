@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function BlogsPage() {
   return (
     <>
-      <PageHero eyebrow="Blogs" title="Notes from the island" image="deer" />
+      <PageHero title="Notes from the island" image="peacocks" />
       <Band>
         <CardGrid>
           {posts.map((p) => (

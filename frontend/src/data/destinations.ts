@@ -30,9 +30,10 @@ export const destinations: Destination[] = [
     region: "Hill Country",
     tagline: "The last royal capital",
     description:
-      "A lakeside city ringed by hills and home to the Temple of the Sacred Tooth Relic, one of the most important Buddhist sites in the world.",
+      "A lakeside city ringed by hills and home to the Temple of the Sacred Tooth Relic, one of the most important Buddhist sites in the world. Each July or August the city holds the Esala Perahera procession.",
     highlights: ["Temple of the Sacred Tooth Relic", "Peradeniya Royal Botanic Gardens", "Kandyan dance performance", "Kandy Lake walk"],
     bestTime: "January to April",
+    image: "perahera",
   },
   {
     slug: "ella",
@@ -65,6 +66,7 @@ export const destinations: Destination[] = [
       "A walled UNESCO World Heritage town of Dutch-era streets, cafés and galleries, with the Indian Ocean close on most sides.",
     highlights: ["Sunset walk on the ramparts", "Galle Lighthouse", "Boutique and craft shopping", "Nearby south-coast beaches"],
     bestTime: "December to April",
+    image: "galleFort",
   },
   {
     slug: "mirissa",
@@ -86,6 +88,7 @@ export const destinations: Destination[] = [
       "The island's best-known national park, with scrub jungle, lagoons and rocky outcrops that shelter leopards, elephants, sloth bears and many bird species.",
     highlights: ["Morning or evening jeep safari", "Leopard tracking", "Birdwatching at the lagoons", "Safari-camp stays"],
     bestTime: "February to July",
+    image: "leopard",
   },
   {
     slug: "minneriya",
@@ -96,7 +99,7 @@ export const destinations: Destination[] = [
       "In the dry season, large herds of wild elephants come together around the Minneriya reservoir to feed on fresh grass.",
     highlights: ["Elephant-focused jeep safari", "Reservoir birdlife", "Easy pairing with Sigiriya"],
     bestTime: "July to October",
-    image: "elephants",
+    image: "elephantFamily",
   },
   {
     slug: "trincomalee",

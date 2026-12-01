@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 export default function TransportPage() {
   return (
     <>
-      <PageHero eyebrow="Our transport" title="Travel in comfort" image="train" />
+      <PageHero title="Travel in comfort" image="train" />
       <Band>
         <Heading title="Vehicle options" intro="Availability and exact models are confirmed with your quotation." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {vehicles.map((v) => (
             <div key={v.name} className="rounded-2xl border border-stone-200 p-6 shadow-sm">
-              <Car className="h-8 w-8 text-[#993A24]" />
-              <h3 className="mt-3 font-serif text-lg font-bold">{v.name}</h3>
+              <Car className="h-8 w-8 text-brand-700" />
+              <h3 className="mt-3 font-display text-lg font-medium">{v.name}</h3>
               <p className="text-xs font-bold uppercase tracking-wider text-stone-500">{v.seats}</p>
               <p className="mt-2 text-sm text-stone-600">{v.description}</p>
             </div>

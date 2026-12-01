@@ -19,20 +19,20 @@ export const siteConfig = {
     operatingHours: "24/7 Dedicated Concierge Service",
   },
   navItems: [
-    { label: "About Us", href: "/about" },
     { label: "Destinations", href: "/destinations" },
-    { label: "Activities", href: "/activities" },
     { label: "Packages", href: "/packages" },
     { label: "Day Tours", href: "/day-tours" },
-    { label: "Tailor-Made", href: "/tailor-made" },
-    { label: "Blogs", href: "/blogs" },
+    { label: "Activities", href: "/activities" },
+    { label: "About Us", href: "/about" },
     { label: "Contact Us", href: "/contact" },
-    { label: "Our Transport", href: "/transport" },
   ],
+  // Replace with your own profile URLs. An empty string hides that icon.
   socials: {
     linkedin: "https://linkedin.com",
     facebook: "https://facebook.com",
     instagram: "https://instagram.com",
+    youtube: "",
+    tiktok: "",
   },
 };
 

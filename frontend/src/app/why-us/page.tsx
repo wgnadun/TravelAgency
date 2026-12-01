@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 export default function WhyUsPage() {
   return (
     <>
-      <PageHero eyebrow="Why us" title="Local knowledge, personal service." image="deer" />
+      <PageHero title="Local knowledge, personal service." image="deer" />
       <Band>
         <div className="grid gap-5 sm:grid-cols-2">
           {VALUE_PROPOSITIONS.map((item) => (
-            <div key={item.title} className="rounded-2xl border border-[#F6E1D3] bg-[#FDF6F0] p-6">
-              <h2 className="font-serif text-xl font-bold text-stone-900">{item.title}</h2>
+            <div key={item.title} className="rounded-2xl border border-brand-100 bg-sand p-6">
+              <h2 className="font-display text-xl font-medium text-stone-900">{item.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-stone-600">{item.description}</p>
             </div>
           ))}

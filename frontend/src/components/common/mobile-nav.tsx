@@ -3,26 +3,26 @@
 import * as React from "react";
 import Link from "next/link";
 import { Menu, X, Phone, Mail, Send } from "lucide-react";
+import { SocialLinks } from "@/components/common/social-icons";
 import { siteConfig } from "@/config/site";
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = React.useState(false);
 
   React.useEffect(() => {
+    if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
     };
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
+
+  const close = () => setIsOpen(false);
 
   return (
     <div className="xl:hidden">
@@ -30,51 +30,50 @@ export function MobileNav() {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? "Close menu" : "Open menu"}
-        className="p-2 text-stone-800 hover:text-amber-800 focus:outline-none"
+        aria-expanded={isOpen}
+        className="p-2 text-white hover:text-gold-300"
       >
         {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
       </button>
 
       {isOpen && (
-        <div className="fixed inset-x-0 top-[73px] md:top-[103px] h-[calc(100dvh-73px)] md:h-[calc(100dvh-103px)] z-50 bg-stone-900/50 backdrop-blur-xs">
-          <div className="absolute inset-y-0 right-0 w-full max-w-xs bg-white p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
-            <nav className="flex flex-col space-y-3">
-              {siteConfig.navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-base font-semibold text-stone-800 hover:text-amber-800 py-1.5 border-b border-stone-100"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="pt-6 border-t border-stone-200 space-y-4">
-              <a
-                href={`tel:${siteConfig.contact.primaryPhone.replace(/\s+/g, "")}`}
-                className="flex items-center text-xs font-semibold text-stone-700 hover:text-amber-800"
-              >
-                <Phone className="h-4 w-4 mr-2 text-amber-700" />
-                {siteConfig.contact.primaryPhone}
-              </a>
-              <a
-                href={`mailto:${siteConfig.contact.email}`}
-                className="flex items-center text-xs font-medium text-stone-600 hover:text-amber-800"
-              >
-                <Mail className="h-4 w-4 mr-2 text-amber-700" />
-                {siteConfig.contact.email}
-              </a>
+        <div className="menu-panel absolute inset-x-0 top-full flex h-[calc(100dvh-76px)] flex-col justify-between overflow-y-auto bg-brand-950 p-6">
+          <nav aria-label="Mobile" className="flex flex-col">
+            {[
+              ...siteConfig.navItems,
+              { label: "Tailor-Made", href: "/tailor-made" },
+              { label: "Our Transport", href: "/transport" },
+              { label: "Blogs", href: "/blogs" },
+            ].map((item) => (
               <Link
-                href="/contact"
-                onClick={() => setIsOpen(false)}
-                className="w-full inline-flex items-center justify-center px-4 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-white shadow-sm bg-gradient-to-r from-[#993A24] via-[#AA4A30] to-[#BC593D]"
+                key={item.href}
+                href={item.href}
+                onClick={close}
+                className="border-b border-white/10 py-3 font-display text-lg text-white hover:text-gold-300"
               >
-                <Send className="h-3.5 w-3.5 mr-2" />
-                Enquire Now
+                {item.label}
               </Link>
-            </div>
+            ))}
+          </nav>
+
+          <div className="space-y-4 pt-6 text-sm text-white/80">
+            <SocialLinks />
+            <a href={`tel:${siteConfig.contact.primaryPhone.replace(/\s+/g, "")}`} className="flex items-center gap-2">
+              <Phone className="h-4 w-4 text-gold-300" />
+              {siteConfig.contact.primaryPhone}
+            </a>
+            <a href={`mailto:${siteConfig.contact.email}`} className="flex items-center gap-2">
+              <Mail className="h-4 w-4 text-gold-300" />
+              {siteConfig.contact.email}
+            </a>
+            <Link
+              href="/contact"
+              onClick={close}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-gold-400 px-4 py-3 text-xs font-bold uppercase tracking-wider text-brand-950"
+            >
+              <Send className="h-3.5 w-3.5" />
+              Enquire now
+            </Link>
           </div>
         </div>
       )}

@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Allura, DM_Sans, Fraunces } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/common/header";
 import { Footer } from "@/components/common/footer";
 import { WhatsAppFloatingButton } from "@/components/common/whatsapp-button";
+import { PageTransition } from "@/components/common/page-transition";
+import { RevealObserver } from "@/components/common/reveal-observer";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans",
-});
+const body = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-body" });
+const heading = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], display: "swap", variable: "--font-heading" });
+const greeting = Allura({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-greeting" });
 
 export const viewport: Viewport = {
-  themeColor: "#064e3b",
+  themeColor: "#041f26",
   width: "device-width",
   initialScale: 1,
 };
@@ -69,12 +69,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={plusJakartaSans.variable}>
-      <body className="flex min-h-screen flex-col font-sans antialiased text-stone-900 bg-stone-50/50">
+    <html lang="en" className={`${body.variable} ${heading.variable} ${greeting.variable}`} data-scroll-behavior="smooth">
+      <body className="flex min-h-screen flex-col font-sans antialiased text-stone-900">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
         <WhatsAppFloatingButton />
+        <RevealObserver />
       </body>
     </html>
   );

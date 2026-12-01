@@ -99,17 +99,26 @@ pytest
 
 ## Database Migrations (Alembic)
 
-Once PostgreSQL is running and `DATABASE_URL` is set in `backend/.env`:
+Enquiries from the website are stored in PostgreSQL. With Docker Desktop running:
 
 ```bash
+docker compose up -d db
+
 cd backend
-
-# Generate a new migration
-alembic revision --autogenerate -m "initial_schema"
-
-# Apply migrations
 alembic upgrade head
 ```
+
+You can also use your own PostgreSQL server by setting `DATABASE_URL` in `backend/.env`. Without a database the site still runs, but the enquiry form shows an error.
+
+Read stored enquiries with:
+
+```bash
+docker compose exec db psql -U postgres -d travel_agency_db -c "select * from inquiries order by created_at desc;"
+```
+
+## Editing Content
+
+Destinations, packages, day tours, blog posts, activities, vehicles and reviews live in `frontend/src/data/`. Company name and contact details are in `frontend/src/config/site.ts`.
 
 ---
 

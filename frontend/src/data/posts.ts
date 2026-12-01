@@ -39,7 +39,7 @@ export const posts: Post[] = [
     title: "How to enjoy a responsible safari",
     excerpt: "Small choices that protect Sri Lanka's wildlife and improve your sightings.",
     category: "Wildlife",
-    image: "elephants",
+    image: "elephantsPlaying",
     sections: [
       { heading: "Keep your distance", body: "Ask your driver not to crowd or chase animals. A calm vehicle usually sees more natural behaviour." },
       { heading: "Stay quiet and stay inside", body: "Remain in the jeep, keep voices low and never feed wildlife." },
