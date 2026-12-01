@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function TailorMadePage() {
   return (
     <>
-      <PageHero title="Your journey, designed around you" />
+      <PageHero image="frescoes" title="Your journey, designed around you" />
       <Band>
         <div className="grid items-start gap-10 lg:grid-cols-3">
           <div>

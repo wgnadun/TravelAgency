@@ -21,7 +21,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
   return (
     <>
-      <PageHero title="Let's talk about your trip" image="beach" />
+      <PageHero title="Let's talk about your trip" image="surferSunset" />
       <Band>
         <div className="grid items-start gap-10 lg:grid-cols-3">
           <div className="space-y-4 text-sm text-stone-700">

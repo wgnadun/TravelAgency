@@ -25,7 +25,7 @@ export default function DestinationsPage() {
 
   return (
     <>
-      <PageHero title="Where would you like to go?" intro="Ancient cities, misty hills, wild parks and warm coastlines, all on one island." />
+      <PageHero image="aerialBay" title="Where would you like to go?" intro="Ancient cities, misty hills, wild parks and warm coastlines, all on one island." />
       <Explorer
         noun="destinations"
         items={items}

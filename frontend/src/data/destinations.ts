@@ -110,6 +110,7 @@ export const destinations: Destination[] = [
       "A natural harbour city with long pale beaches at Nilaveli and Uppuveli, at its best while the south-west has its monsoon.",
     highlights: ["Pigeon Island snorkelling", "Koneswaram Temple", "Nilaveli Beach"],
     bestTime: "May to September",
+    image: "reef",
   },
   {
     slug: "colombo",

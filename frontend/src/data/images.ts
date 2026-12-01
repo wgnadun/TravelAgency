@@ -19,6 +19,15 @@ export const images = {
   galleFort: { src: "/images/galle_fort_street.jpg", alt: "Street of colonial-era buildings in Galle Fort" },
   elephantFamily: { src: "/images/elephant_family.jpg", alt: "Elephant feeding beside two playful calves" },
   elephantsPlaying: { src: "/images/elephants_playing.jpg", alt: "Two elephants greeting each other with their trunks", position: "50% 30%" },
+  frescoes: { src: "/images/sigiriya_frescoes.jpg", alt: "Painting of two women with flowers on the rock at Sigiriya", position: "50% 35%" },
+  riceSpread: { src: "/images/rice_and_curry_spread.jpg", alt: "Clay pots of rice and curries on banana leaves" },
+  riceAndCurry: { src: "/images/rice_and_curry_table.jpg", alt: "Yellow rice surrounded by curries in clay bowls" },
+  spices: { src: "/images/spices.jpg", alt: "Cinnamon, nutmeg, mace, pepper and cardamom on green leaves" },
+  divers: { src: "/images/scuba_divers.jpg", alt: "Two scuba divers silhouetted against sunlight under water", position: "50% 40%" },
+  reef: { src: "/images/reef_snorkeller.jpg", alt: "Freediver photographing a coral reef", position: "40% 45%" },
+  aerialBay: { src: "/images/aerial_bay.jpg", alt: "Aerial view of a turquoise bay ringed by palm forest" },
+  surferSunset: { src: "/images/surfer_sunset.jpg", alt: "Surfer walking along a beach at sunset", position: "42% 55%" },
+  surfAerial: { src: "/images/surfer_aerial.jpg", alt: "Surfer on a yellow board seen from above", position: "35% 55%" },
 } satisfies Record<string, SiteImage>;
 
 export type ImageKey = keyof typeof images;

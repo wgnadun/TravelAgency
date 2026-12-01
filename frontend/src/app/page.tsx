@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { CardGrid, ContentCard } from "@/components/common/content-card";
 import { Band, CtaBand, Heading, primaryLink } from "@/components/common/blocks";
+import { Experiences } from "@/components/home/experiences";
 import { Hero } from "@/components/home/hero";
 import { Moments } from "@/components/home/moments";
 import { destinations } from "@/data/destinations";
@@ -75,6 +76,8 @@ export default function HomePage() {
           <Link href="/packages" className="text-sm font-semibold text-brand-700 underline underline-offset-4">View all packages</Link>
         </p>
       </Band>
+
+      <Experiences />
 
       <Moments />
 

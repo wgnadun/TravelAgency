@@ -66,8 +66,128 @@
     margin-bottom: clamp(1.25rem, 3svh, 2.5rem);
   }
 
+  .screen .tall-tile {
+    height: clamp(300px, calc(100svh - 270px), 520px);
+  }
+
   .screen .moment-grid {
     grid-auto-rows: clamp(130px, calc((100svh - 270px) / 3), 260px);
+  }
+}
+
+/* ---------- Dropdowns ---------- */
+
+/* All browsers: brand chevron on the closed control. */
+select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312879a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 1rem;
+}
+
+/*
+ * Browsers with customisable selects also style the open list.
+ * Others keep their native list, which still works the same way.
+ */
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+    padding-right: 0.9rem;
+    background-image: none;
+    white-space: nowrap;
+  }
+
+  select::picker-icon {
+    content: "";
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    background: var(--color-brand-500);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate 0.3s ease;
+  }
+
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select::picker(select) {
+    min-width: max(anchor-size(width), 13rem);
+    max-height: min(22rem, 60svh);
+    margin-block: 0.5rem;
+    padding: 0.4rem;
+    overflow-y: auto;
+    border: 1px solid var(--color-brand-100);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 18px 45px rgb(4 31 38 / 0.18);
+    font-family: var(--font-sans);
+    opacity: 0;
+    translate: 0 -0.4rem;
+    transition:
+      opacity 0.25s ease,
+      translate 0.25s ease,
+      overlay 0.25s allow-discrete,
+      display 0.25s allow-discrete;
+  }
+
+  select:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    select:open::picker(select) {
+      opacity: 0;
+      translate: 0 -0.4rem;
+    }
+  }
+
+  select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.65rem;
+    color: var(--color-brand-950);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+  }
+
+  select option:hover,
+  select option:focus-visible {
+    background: var(--color-brand-50);
+  }
+
+  select option:checked {
+    background: var(--color-brand-700);
+    color: #fff;
+  }
+
+  select option::checkmark {
+    order: 1;
+    color: var(--color-gold-300);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  select::picker(select),
+  select::picker-icon {
+    transition: none;
   }
 }
 

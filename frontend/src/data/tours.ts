@@ -97,6 +97,7 @@ export const packages: TourPackage[] = [
     durationDays: 10,
     overview: "A restful stay built around Ayurvedic consultations, treatments, yoga and nourishing food.",
     highlights: ["Practitioner consultation", "Daily treatments", "Yoga and meditation", "Gentle excursions"],
+    image: "spices",
     itinerary: [
       { label: "Day 1", title: "Arrival", detail: "Transfer to your retreat." },
       { label: "Day 2", title: "Consultation", detail: "Meet the Ayurvedic practitioner and agree a programme." },
