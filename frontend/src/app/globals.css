@@ -81,6 +81,16 @@
   width: min(100%, 28rem, calc((100svh - 140px) * var(--map-ratio, 0.57)));
 }
 
+.district {
+  stroke-width: 1;
+  transition: filter 0.35s ease;
+}
+
+.district:hover,
+.district[data-current="true"] {
+  filter: brightness(0.86) saturate(1.5);
+}
+
 .map-pin {
   cursor: pointer;
   transition:

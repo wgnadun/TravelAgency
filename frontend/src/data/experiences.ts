@@ -28,5 +28,3 @@ export const vehicles = [
   { name: "Mini coach", seats: "9–25 guests", description: "For study tours and larger parties." },
 ];
 
-/** Add genuine, permission-given guest reviews here. */
-export const reviews: { name: string; country: string; trip: string; quote: string }[] = [];

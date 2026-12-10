@@ -12,6 +12,8 @@ export interface Destination {
   /** Suggested length of stay. */
   stay: string;
   idealFor: string[];
+  province: string;
+  district: string;
   lat: number;
   lon: number;
   image?: ImageKey;
@@ -20,6 +22,8 @@ export interface Destination {
 export const destinations: Destination[] = [
   {
     slug: "sigiriya",
+    district: "Matale",
+    province: "Central",
     stay: "2 nights",
     idealFor: ["History", "Views"],
     lat: 7.957,
@@ -35,6 +39,8 @@ export const destinations: Destination[] = [
   },
   {
     slug: "kandy",
+    district: "Kandy",
+    province: "Central",
     stay: "1–2 nights",
     idealFor: ["Culture", "Temples"],
     lat: 7.291,
@@ -50,6 +56,8 @@ export const destinations: Destination[] = [
   },
   {
     slug: "ella",
+    district: "Badulla",
+    province: "Uva",
     stay: "2 nights",
     idealFor: ["Hiking", "Scenery"],
     lat: 6.867,
@@ -65,6 +73,8 @@ export const destinations: Destination[] = [
   },
   {
     slug: "nuwara-eliya",
+    district: "Nuwara Eliya",
+    province: "Central",
     stay: "1–2 nights",
     idealFor: ["Tea", "Cool climate"],
     lat: 6.95,
@@ -80,6 +90,8 @@ export const destinations: Destination[] = [
   },
   {
     slug: "galle",
+    district: "Galle",
+    province: "Southern",
     stay: "1–2 nights",
     idealFor: ["Heritage", "Strolling"],
     lat: 6.032,
@@ -95,6 +107,8 @@ export const destinations: Destination[] = [
   },
   {
     slug: "mirissa",
+    district: "Matara",
+    province: "Southern",
     stay: "2–3 nights",
     idealFor: ["Beach", "Whale watching"],
     lat: 5.948,
@@ -110,6 +124,8 @@ export const destinations: Destination[] = [
   },
   {
     slug: "yala",
+    district: "Hambantota",
+    province: "Southern",
     stay: "1–2 nights",
     idealFor: ["Safari", "Birdlife"],
     lat: 6.373,
@@ -125,6 +141,8 @@ export const destinations: Destination[] = [
   },
   {
     slug: "minneriya",
+    district: "Polonnaruwa",
+    province: "North Central",
     stay: "1 night",
     idealFor: ["Elephants", "Safari"],
     lat: 8.034,
@@ -140,6 +158,8 @@ export const destinations: Destination[] = [
   },
   {
     slug: "trincomalee",
+    district: "Trincomalee",
+    province: "Eastern",
     stay: "3 nights",
     idealFor: ["Beach", "Snorkelling"],
     lat: 8.587,
@@ -155,6 +175,8 @@ export const destinations: Destination[] = [
   },
   {
     slug: "colombo",
+    district: "Colombo",
+    province: "Western",
     stay: "1 night",
     idealFor: ["City life", "Food"],
     lat: 6.927,

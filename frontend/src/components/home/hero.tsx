@@ -10,7 +10,6 @@ import { getImage, type ImageKey } from "@/data/images";
 import { cn } from "@/lib/utils";
 
 const slides: { image: ImageKey; label: string; href: string; position?: string }[] = [
-  { image: "sigiriya", label: "Sigiriya Rock Fortress", href: "/destinations/sigiriya" },
   { image: "aerialBay", label: "Southern coast", href: "/packages/southern-coast-escape" },
   { image: "perahera", label: "Kandy Esala Perahera · July or August", href: "/destinations/kandy" },
   { image: "surfAerial", label: "Surf and sea", href: "/activities", position: "50% 5%" },

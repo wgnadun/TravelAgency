@@ -8,6 +8,8 @@ import { Band, CtaBand, Heading, primaryLink } from "@/components/common/blocks"
 import { Experiences } from "@/components/home/experiences";
 import { Hero } from "@/components/home/hero";
 import { Moments } from "@/components/home/moments";
+import { Testimonials } from "@/components/home/testimonials";
+import { getReviews } from "@/data/reviews";
 import { destinations } from "@/data/destinations";
 import { durations, travelStyles } from "@/data/filters";
 import { images } from "@/data/images";
@@ -83,6 +85,8 @@ export default function HomePage() {
       <Experiences />
 
       <Moments />
+
+      <Testimonials reviews={getReviews()} />
 
       <Band className="bg-sand">
         <div className="reveal grid items-center gap-12 lg:grid-cols-2">
