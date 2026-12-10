@@ -7,9 +7,9 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_APP_URL || "https://serendibescapes.com",
   ogImage: "/images/sigiriya_hero.jpg",
   contact: {
-    phones: ["+94 77 150 2181", "+94 76 789 3509", "+94 41 226 6095"],
-    primaryPhone: "+94 77 150 2181",
-    whatsapp: "+94 77 150 2181",
+    phones: ["+94 77 000 0001", "+94 76 000 0002", "+94 41 000 0003"],
+    primaryPhone: "+94 77 000 0001",
+    whatsapp: "+94 77 000 0000001",
     email: "concierge@serendibescapes.com",
     address: {
       street: "74 Galle Face Terrace",
