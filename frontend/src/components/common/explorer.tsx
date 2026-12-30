@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { SaveTour } from "./saved-tours";
 import { LayoutGrid, List, Search } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { JUMP_EVENT, scrollToCard } from "@/lib/jump-to-destination";
@@ -13,6 +15,7 @@ export interface ExplorerItem extends CardData {
   /** Extra text matched by the search box. */
   keywords?: string;
   order?: number;
+  tourSlug?: string;
 }
 
 export interface ExplorerFilter {
@@ -126,7 +129,8 @@ export function Explorer({
           <p role="status">
             Showing {results.length} of {items.length} {noun}
           </p>
-          <div className="flex items-center gap-2">
+          {items.some(item => item.tourSlug) && <Link className="font-semibold text-brand-700 underline" href="/saved">Compare saved tours</Link>}
+          <div className="flex flex-wrap items-center gap-2">
             <label className="flex items-center gap-2">
               Sort by
               <select value={sort} onChange={(e) => setSort(e.target.value)} className={cn(control, "h-10 w-auto")}>
@@ -156,6 +160,7 @@ export function Explorer({
         {results.length === 0 ? (
           <div className="rounded-xl border border-dashed border-stone-300 bg-white p-12 text-center">
             <p className="text-stone-600">Nothing matches those choices.</p>
+            <Link href={"/tailor-made#planner"} className="mt-4 block font-semibold text-brand-700 underline">Design a custom route</Link>
             <button type="button" onClick={reset} className="mt-3 text-sm font-bold text-brand-700 underline">
               Clear search and filters
             </button>
@@ -163,13 +168,13 @@ export function Explorer({
         ) : layout === "grid" ? (
           <CardGrid>
             {results.map((item) => (
-              <ContentCard key={item.href} {...item} />
+              item.tourSlug ? <div className="space-y-3" key={item.href}><ContentCard {...item} /><SaveTour slug={item.tourSlug} /></div> : <ContentCard key={item.href} {...item} />
             ))}
           </CardGrid>
         ) : (
           <div className="space-y-5">
             {results.map((item) => (
-              <ContentCard key={item.href} {...item} layout="list" />
+              <div className="space-y-3" key={item.href}><ContentCard {...item} layout="list" />{item.tourSlug && <SaveTour slug={item.tourSlug} />}</div>
             ))}
           </div>
         )}

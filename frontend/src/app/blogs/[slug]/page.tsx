@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/blogs/[slug]">): Promise<Metadata> {
   const post = getPost((await params).slug);
-  return { title: post?.title, description: post?.excerpt };
+  return post ? pageMeta("/blogs/" + post.slug, post.title, post.excerpt, post.image) : {};
 }
 
 export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]">) {
@@ -31,6 +32,10 @@ export default async function BlogPostPage({ params }: PageProps<"/blogs/[slug]"
               <p className="mt-2 leading-relaxed text-stone-600">{s.body}</p>
             </section>
           ))}
+          <Link className="block font-semibold text-brand-700 underline" href={({
+            "spice-markets": "/spices", "family-trip": "/packages/family-safari", "trip-costs": "/packages",
+            "hill-country-train-guide": "/packages/tea-country-rail", "responsible-wildlife-safari": "/wildlife",
+          } as Record<string, string>)[post.slug] ?? "/destinations#seasons"}>Explore related trip ideas →</Link>
           <Link href="/blogs" className="text-sm font-semibold text-brand-700">← All articles</Link>
         </article>
       </Band>

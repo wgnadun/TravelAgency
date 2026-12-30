@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 const slides: { image: ImageKey; label: string; href: string; position?: string }[] = [
   { image: "aerialBay", label: "Southern coast", href: "/packages/southern-coast-escape" },
   { image: "perahera", label: "Kandy Esala Perahera · July or August", href: "/destinations/kandy" },
+  { image: "spices", label: "The Ceylon Spice Trail", href: "/spices" },
   { image: "surfAerial", label: "Surf and sea", href: "/activities", position: "50% 5%" },
   { image: "surferSunset", label: "Sunset on the beach", href: "/destinations/mirissa" },
 ];

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/common/page-hero";
 import { Band, CheckList, Heading } from "@/components/common/blocks";
-import { EnquiryForm } from "@/components/common/enquiry-form";
+import { TripPlanner } from "@/components/common/trip-planner";
+import { months } from "@/data/seasons";
 
 export const metadata: Metadata = {
   title: "Tailor-Made Tours",
   description: "Design a private Sri Lanka itinerary around your dates, interests and pace.",
 };
 
-export default function TailorMadePage() {
+export default async function TailorMadePage({ searchParams }: PageProps<"/tailor-made">) {
+  const { month } = await searchParams;
+  const start = typeof month === "string" && months.includes(month) ? month : "";
   return (
     <>
       <PageHero image="frescoes" title="Your journey, designed around you" />
@@ -25,8 +28,8 @@ export default function TailorMadePage() {
               ]}
             />
           </div>
-          <div className="lg:col-span-2">
-            <EnquiryForm interest="Tailor-made itinerary" />
+          <div className="order-first lg:order-last lg:col-span-2">
+            <TripPlanner initialMonth={start} key={start} />
           </div>
         </div>
       </Band>

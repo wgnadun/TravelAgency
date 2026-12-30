@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "Sri Lanka Tours",
+    "Ceylon Cinnamon and Spice Garden Tours",
     "Sri Lanka Luxury Travel",
     "Sri Lanka Travel Agency",
     "Bespoke Sri Lanka Itineraries",
@@ -68,9 +69,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const agency = {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    areaServed: "Sri Lanka",
+    description: siteConfig.description,
+    sameAs: Object.values(siteConfig.socials).filter(Boolean),
+  };
+
   return (
     <html lang="en" className={`${body.variable} ${heading.variable} ${greeting.variable}`} data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col font-sans antialiased text-stone-900">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(agency).replace(/</g, "\\u003c") }} />
         <Header />
         <main className="flex-1">
           <PageTransition>{children}</PageTransition>

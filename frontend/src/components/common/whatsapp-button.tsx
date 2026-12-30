@@ -1,6 +1,7 @@
 import { WhatsAppIcon, whatsappUrl } from "./social-icons";
 
 export function WhatsAppFloatingButton() {
+  if (!whatsappUrl) return null;
   return (
     <a
       href={whatsappUrl}

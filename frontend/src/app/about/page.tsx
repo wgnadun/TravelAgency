@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="More than a destination, a journey with purpose." image="train" />
+      <PageHero title="Sri Lanka at your own pace" image="train" />
       <Band>
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div className="space-y-4 text-sm sm:text-base leading-relaxed text-stone-600">
@@ -27,12 +27,10 @@ export default function AboutPage() {
             />
             <Heading title="Who we are" />
             <p>
-              At {siteConfig.name}, we believe travel is the greatest teacher. Based in Sri Lanka, we specialise in
-              bridging the gap between standard tourism and meaningful immersion.
+              At {siteConfig.name}, we plan private journeys across Sri Lanka. We start with the moments you want to make time for, whether that’s learning to temper dhal in Kandy or watching elephants at dusk in Minneriya.
             </p>
             <p>
-              Whether it is academic, social contribution or adrenaline-fuelled discovery, we design every itinerary
-              with a focus on quality and purpose.
+              Your travel consultant pieces together the route, places to stay and time on the road. Before you decide, you can ask for fewer hotel changes, a slower morning or another day on the coast.
             </p>
             <Link href="/why-us" className={primaryLink}>Why travel with us</Link>
           </div>
@@ -47,7 +45,7 @@ export default function AboutPage() {
           items={[
             "Customised holidays built around your interests and pace",
             "A friendly team of travel consultants who know the island",
-            "Clear, competitive pricing",
+            "Written quotations with inclusions and optional costs",
             "Access to experiences beyond the usual route",
             "Respect for local communities, heritage and wildlife",
           ]}

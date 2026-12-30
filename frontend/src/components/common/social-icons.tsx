@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const whatsappNumber = siteConfig.contact.whatsapp.replace(/\D/g, "");
-export const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+export const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "";
 
 export function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -62,6 +62,7 @@ export function SocialLinks({
   /** "dark" for dark backgrounds, "light" for light ones. */
   tone?: "dark" | "light";
 }) {
+  if (!siteConfig.hasSocials) return null;
   const urls: Record<Platform, string> = { whatsapp: whatsappUrl, ...siteConfig.socials };
 
   return (

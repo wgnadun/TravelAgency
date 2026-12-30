@@ -47,7 +47,8 @@ async def test_inquiry_is_saved(async_client: AsyncClient, session_factory):
 @pytest.mark.anyio
 @pytest.mark.parametrize(
     "change",
-    [{"full_name": "   "}, {"email": "not-an-email"}, {"adults_count": 0}],
+    [{"full_name": "   "}, {"email": "not-an-email"}, {"adults_count": 0},
+     {"travel_date": "2001-01-01"}, {"travel_date": "2099-02-31"}],
 )
 async def test_invalid_inquiry_is_rejected(async_client: AsyncClient, session_factory, change):
     response = await async_client.post("/api/v1/inquiries", json={**PAYLOAD, **change})

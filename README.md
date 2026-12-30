@@ -97,6 +97,28 @@ pytest
 
 ---
 
+### Local enquiries without Docker
+
+From the activated Python environment in `backend`, run `python dev.py` instead of the uvicorn command above. This starts FastAPI on 127.0.0.1:8000 and applies migrations to a separate, ignored `local-travel.db` file. It leaves your PostgreSQL configuration intact. From `frontend`, run `npm run dev -- --webpack --hostname localhost` and visit [the homepage](http://localhost:3000).
+
+The inbox is available only to a terminal with database access. These commands list recent local enquiries, show a single message, and record a follow-up.
+
+```powershell
+python inbox.py --local
+python inbox.py --local REFERENCE
+python inbox.py --local REFERENCE --status contacted
+```
+
+Use the reference from the enquiry confirmation or list. Omit `--local` for the configured database. The status options are pending, contacted, quoted, confirmed and closed. Keep the database private. The website records requests for manual follow-up and does not confirm bookings or take payment.
+
+The local launcher disables outgoing mail. For deployed environments, set the SMTP variables and INQUIRY_INBOX in the backend environment to enable separate guest and staff receipts over implicit TLS. Receipts run after the database commit. Check the inbox even if the mail service is unavailable. Apply request limits to the public enquiry endpoint before enabling mail.
+
+### Content and public information
+
+Set verified public details in `frontend/.env.local` using the keys in `frontend/.env.example`. Unset contact and social fields stay hidden. Set the production domain and API URL before building for deployment. Add approved testimonials to `frontend/src/data/reviews.ts`. Confirm routes, seasonal activities, supplier availability and terms before publishing.
+
+Multi-day tours reference destination slugs for the map and related trips. Day tours live in `frontend/src/data/day-tours.ts` and activities in `frontend/src/data/experiences.ts`. Photo credits and licence links are on the [credits page](http://localhost:3000/credits).
+
 ## Database Migrations (Alembic)
 
 Enquiries from the website are stored in PostgreSQL. With Docker Desktop running:

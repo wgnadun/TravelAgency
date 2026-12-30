@@ -38,7 +38,7 @@ export function Header() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-5 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
           {siteConfig.navItems.map((item) => {
             const active = pathname.startsWith(item.href);
             return (

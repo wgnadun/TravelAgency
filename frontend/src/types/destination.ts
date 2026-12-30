@@ -1,6 +1,7 @@
 export type Region =
   | "Cultural Triangle"
   | "Hill Country"
+  | "Northern Peninsula"
   | "Southern Coast"
   | "Eastern Coast"
   | "Wilds & National Parks"

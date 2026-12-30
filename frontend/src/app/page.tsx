@@ -1,3 +1,6 @@
+import { Faq } from "@/components/home/faq";
+import { posts } from "@/data/posts";
+import { Related } from "@/components/common/related";
 import Image from "next/image";
 import Link from "next/link";
 import { Search } from "lucide-react";
@@ -56,6 +59,33 @@ export default function HomePage() {
         </form>
       </Container>
 
+      <Band className="bg-sand">
+        <Heading center title="Featured journeys" intro="Starting points we can shape around you." />
+        <CardGrid>
+          {packages.filter((p) => p.isFeatured).map((p) => (
+            <ContentCard key={p.slug} href={`/packages/${p.slug}`} title={p.title} eyebrow={`${p.durationDays} days · ${p.category}`} description={p.overview} image={p.image} linkLabel="View itinerary" />
+          ))}
+        </CardGrid>
+        <p className="mt-10 text-center">
+          <Link href="/packages" className="text-sm font-semibold text-brand-700 underline underline-offset-4">View all packages</Link>
+        </p>
+      </Band>
+
+      <section className="py-16 md:py-24">
+        <Container className="reveal grid items-center gap-10 lg:grid-cols-2">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+            <Image src={images.spices.src} alt={images.spices.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+          </div>
+          <div>
+            <Heading eyebrow="From garden to kitchen" title="The spices of Ceylon" intro="Break open a cardamom pod. Rub a clove leaf between your fingers. In Matale’s gardens and the cinnamon groves near Galle, the aromas of a Sri Lankan kitchen start to make sense." />
+            <div className="flex flex-wrap items-center gap-6">
+              <Link className={primaryLink} href="/spices">Explore Ceylon spices</Link>
+              <Link className="text-sm font-semibold text-brand-700 underline" href="/packages/ceylon-spice-trail">Five-day spice trail</Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       <Band>
         <Heading center title="Where to go" intro="From a fortress above the forest to quiet southern bays." />
         <CardGrid>
@@ -69,18 +99,7 @@ export default function HomePage() {
       </Band>
 
       <IslandMap />
-
-      <Band className="bg-sand">
-        <Heading center title="Featured journeys" intro="Starting points we can shape around you." />
-        <CardGrid>
-          {packages.filter((p) => p.isFeatured).map((p) => (
-            <ContentCard key={p.slug} href={`/packages/${p.slug}`} title={p.title} eyebrow={`${p.durationDays} days`} description={p.overview} image={p.image} linkLabel="View itinerary" />
-          ))}
-        </CardGrid>
-        <p className="mt-10 text-center">
-          <Link href="/packages" className="text-sm font-semibold text-brand-700 underline underline-offset-4">View all packages</Link>
-        </p>
-      </Band>
+      <p className="pb-12 text-center"><Link className="text-sm font-semibold text-brand-700 underline" href="/destinations#seasons">Choose where to go by month</Link></p>
 
       <Experiences />
 
@@ -94,17 +113,17 @@ export default function HomePage() {
             <Image src={images.elephants.src} alt={images.elephants.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
           <div>
-            <h2 className="font-display text-3xl text-brand-950 sm:text-4xl">A journey with purpose</h2>
+            <h2 className="font-display text-3xl text-brand-950 sm:text-4xl">Get to know Ceylon Asiri</h2>
             <p className="mt-5 leading-relaxed text-stone-600">
-              At Ceylon Asiri, we believe travel is the greatest teacher. Based in Sri Lanka, we specialise in
-              bridging the gap between standard tourism and meaningful immersion. Whether it&apos;s academic, social
-              contribution, or adrenaline fuelled discovery, we design every itinerary with a focus on quality and purpose.
+              Our Sri Lankan team designs private journeys around the way you travel. Some mornings start before dawn in a safari jeep. Others start with a pot of tea and no plans until lunch. Tell us which sounds like you.
             </p>
             <Link href="/about" className={`${primaryLink} mt-8`}>About our story</Link>
           </div>
         </div>
       </Band>
 
+      <Related title="Notes from the island" items={posts.slice(0, 3).map((p) => ({ href: "/blogs/" + p.slug, title: p.title, eyebrow: p.category, description: p.excerpt, image: p.image, linkLabel: "Read article" }))} />
+      <Faq />
       <CtaBand />
     </>
   );

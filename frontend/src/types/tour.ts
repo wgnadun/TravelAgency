@@ -4,7 +4,11 @@ export type TourCategory =
   | "Tea Country & Scenic Rail"
   | "Pristine Coast & Marine"
   | "Ayurveda & Wellness"
-  | "Luxury Signature";
+  | "Luxury Signature"
+  | "Food & Spices"
+  | "Adventure"
+  | "Family"
+  | "Honeymoon";
 
 export interface TourCardData {
   id: string;

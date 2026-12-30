@@ -37,6 +37,7 @@ export default function DestinationsPage() {
   return (
     <>
       <PageHero image="aerialBay" title="Where would you like to go?" intro="Ancient cities, misty hills, wild parks and warm coastlines, all on one island." />
+      <SeasonPlanner initialMonth={new Date().getMonth()} />
       <IslandMap inPage />
       <Explorer
         overlap={false}
@@ -44,7 +45,6 @@ export default function DestinationsPage() {
         items={items}
         filters={[{ name: "region", label: "All regions", options: [...new Set(destinations.map((d) => d.region))] }]}
       />
-      <SeasonPlanner initialMonth={new Date().getMonth()} />
     </>
   );
 }

@@ -2,6 +2,9 @@ import { Plus } from "lucide-react";
 import { Band, Heading } from "@/components/common/blocks";
 
 const questions = [
+  ["Can we visit a spice garden?", "Yes. Matale fits naturally between Kandy and Dambulla. For cinnamon, ask for a grower visit near Galle. Harvest demonstrations depend on the season."],
+  ["What should I check in a quote?", "Look for room types, meal plans, transport, entrance tickets, taxes, optional activities and the terms for changes. We can adjust the route before you confirm."],
+  ["What happens if a train is full?", "Seats are subject to availability. We can discuss another departure, a shorter section or a scenic drive with your chauffeur-guide."],
   ["Can I change a package?", "Yes. The packages are starting points. We adjust the route, pace and stays around you."],
   ["How much does a trip cost?", "It depends on your dates, group size, hotels and activities, so we prepare a written quotation for each trip."],
   ["Does sending an enquiry book my trip?", "No. A booking is made only when we confirm it in writing."],

@@ -19,7 +19,7 @@ export default function ReviewsPage() {
       <Band>
         {reviews.length === 0 ? (
           <div className="mx-auto max-w-xl text-center">
-            <p className="text-stone-600">We have not published any guest reviews yet. Travelled with us? We would love to hear about your trip.</p>
+            <p className="text-stone-600">Travelled with Ceylon Asiri? Tell us about the places, people and meals you remember most. We’ll ask your permission before publishing any part of your story.</p>
             <Link href="/contact?interest=Guest%20feedback" className={`${primaryLink} mt-6`}>Share your experience</Link>
           </div>
         ) : (

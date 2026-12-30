@@ -16,7 +16,7 @@ export default function ActivitiesPage() {
       <Band>
         <CardGrid>
           {activities.map((a) => (
-            <ContentCard key={a.title} href={`/contact?interest=${encodeURIComponent(a.title)}`} title={a.title} eyebrow={a.where} description={a.description} image={a.image} linkLabel="Enquire" />
+            <ContentCard key={a.title} href={`/activities/${a.slug}`} title={a.title} eyebrow={a.where} description={a.description} image={a.image} linkLabel="Explore experience" />
           ))}
         </CardGrid>
       </Band>

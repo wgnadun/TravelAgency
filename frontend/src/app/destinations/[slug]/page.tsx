@@ -1,3 +1,5 @@
+import { Breadcrumb, ToursForPlace } from "@/components/common/journey-links";
+import { pageMeta } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/destinations/[slug]">): Promise<Metadata> {
   const destination = getDestination((await params).slug);
-  return { title: destination?.name, description: destination?.description };
+  return destination ? pageMeta("/destinations/" + destination.slug, destination.name, destination.description, destination.image) : {};
 }
 
 export default async function DestinationPage({ params }: PageProps<"/destinations/[slug]">) {
@@ -25,6 +27,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
     <>
       <PageHero eyebrow={destination.region} title={destination.name} intro={destination.tagline} image={destination.image} />
       <Band>
+        <Breadcrumb section="Destinations" href="/destinations" title={destination.name} />
         <div className="grid items-start gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <Heading title={`About ${destination.name}`} />
@@ -36,10 +39,11 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
           <aside className="space-y-5 rounded-2xl border border-stone-200 bg-stone-50 p-6">
             <h2 className="font-display text-lg font-medium">Highlights</h2>
             <CheckList items={destination.highlights} />
-            <Link href={`/contact?interest=${encodeURIComponent(destination.name)}`} className={primaryLink}>Enquire now</Link>
+            <Link href={`/contact?interest=${encodeURIComponent(destination.name)}#enquiry`} className={primaryLink}>Enquire now</Link>
           </aside>
         </div>
       </Band>
+      <ToursForPlace slug={destination.slug} />
       <Related
         title="Other places to consider"
         items={[

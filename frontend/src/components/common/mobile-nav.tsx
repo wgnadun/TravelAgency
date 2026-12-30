@@ -43,7 +43,8 @@ export function MobileNav() {
               ...siteConfig.navItems,
               { label: "Tailor-Made", href: "/tailor-made" },
               { label: "Our Transport", href: "/transport" },
-              { label: "Blogs", href: "/blogs" },
+              { label: "Saved tours", href: "/saved" },
+              { label: "Travel journal", href: "/blogs" },
             ].map((item) => (
               <Link
                 key={item.href}
@@ -58,14 +59,14 @@ export function MobileNav() {
 
           <div className="space-y-4 pt-6 text-sm text-white/80">
             <SocialLinks />
-            <a href={`tel:${siteConfig.contact.primaryPhone.replace(/\s+/g, "")}`} className="flex items-center gap-2">
+            {siteConfig.contact.primaryPhone && <a href={`tel:${siteConfig.contact.primaryPhone.replace(/\s+/g, "")}`} className="flex items-center gap-2">
               <Phone className="h-4 w-4 text-gold-300" />
               {siteConfig.contact.primaryPhone}
-            </a>
-            <a href={`mailto:${siteConfig.contact.email}`} className="flex items-center gap-2">
+            </a>}
+            {siteConfig.contact.email && <a href={`mailto:${siteConfig.contact.email}`} className="flex items-center gap-2">
               <Mail className="h-4 w-4 text-gold-300" />
               {siteConfig.contact.email}
-            </a>
+            </a>}
             <Link
               href="/contact"
               onClick={close}

@@ -1,5 +1,5 @@
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field
+from datetime import date, datetime, timedelta, timezone
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class InquiryBase(BaseModel):
@@ -18,7 +18,16 @@ class InquiryBase(BaseModel):
 
 
 class InquiryCreate(InquiryBase):
-    pass
+    @field_validator("travel_date")
+    @classmethod
+    def validate_travel_date(cls, value: str | None) -> str | None:
+        if not value:
+            return None
+        day = date.fromisoformat(value)
+        today = datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+        if day.isoformat() != value or day < today:
+            raise ValueError("Choose today or a future date in YYYY-MM-DD format")
+        return value
 
 
 class InquiryResponse(InquiryBase):

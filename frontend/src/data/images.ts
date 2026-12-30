@@ -6,6 +6,13 @@ export interface SiteImage {
 }
 
 export const images = {
+  quills: { src: "/images/quills.jpg", alt: "Ceylon cinnamon bark and ground cinnamon" },
+  colombo: { src: "/images/colombo.jpg", alt: "Colombo skyline at dusk" },
+  jaffna: { src: "/images/jaffna.jpg", alt: "Nallur temple in Jaffna" },
+  anuradhapura: { src: "/images/anuradhapura.jpg", alt: "Ruwanwelisaya stupa in Anuradhapura" },
+  polonnaruwa: { src: "/images/polonnaruwa.jpg", alt: "Gal Vihara at Polonnaruwa" },
+  dambulla: { src: "/images/dambulla.jpg", alt: "Entrance to the Dambulla cave temples" },
+  negombo: { src: "/images/negombo.jpg", alt: "Fishing boats on the Negombo lagoon" },
   sigiriya: { src: "/images/sigiriya_hero.jpg", alt: "Aerial view of Sigiriya Lion Rock Fortress" },
   elephants: { src: "/images/elephants.jpg", alt: "Herd of wild Asian elephants" },
   train: { src: "/images/ella_train.jpg", alt: "Blue train crossing the Nine Arch Bridge in Ella" },

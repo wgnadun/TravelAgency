@@ -34,14 +34,10 @@ export function ReviewCard({ review, className }: { review: Review; className?: 
         <span className="min-w-0">
           <span className="block text-sm font-semibold text-brand-950">
             {review.name}
-            {review.sample && (
-              <span className="ml-2 rounded-full bg-gold-300 px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wider text-brand-950">
-                Sample
-              </span>
-            )}
+            {review.travelled && <span className="ml-2 text-xs text-stone-500">{review.travelled}</span>}
           </span>
           <span className="block text-xs text-stone-500">
-            {review.country} · {review.trip}
+            {review.country} · {review.trip} {review.source && <a className="underline" href={review.source}>Original review</a>}
           </span>
         </span>
       </figcaption>

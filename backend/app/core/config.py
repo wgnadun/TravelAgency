@@ -23,6 +23,14 @@ class Settings(BaseSettings):
         "http://127.0.0.1:3000",
     ]
 
+    # Optional outgoing mail, only enabled when all delivery addresses are set.
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 465
+    SMTP_FROM: str = ""
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    INQUIRY_INBOX: str = ""
+
     # Database connection parameters
     POSTGRES_SERVER: str = "localhost"
     POSTGRES_PORT: int = 5432

@@ -9,7 +9,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Contact ${siteConfig.name} by form, phone, email or WhatsApp.`,
+  description: `Contact ${siteConfig.name} for help planning a private Sri Lanka trip or requesting a quotation.`,
 };
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
@@ -26,20 +26,21 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
         <div className="grid items-start gap-10 lg:grid-cols-3">
           <div className="space-y-4 text-sm text-stone-700">
             <Heading title="Reach us" />
-            <p className={row}><MapPin className={icon} />{contact.address.street}, {contact.address.city}, {contact.address.country}</p>
-            <div className={row}>
+            <p className={row}><MapPin className={icon} />{contact.address}</p>
+            {contact.phones.length > 0 && <div className={row}>
               <Phone className={icon} />
               <ul>{contact.phones.map((p) => <li key={p}><a href={`tel:${p.replace(/\s+/g, "")}`}>{p}</a></li>)}</ul>
-            </div>
-            <p className={row}><Mail className={icon} /><a href={`mailto:${contact.email}`} className="break-all">{contact.email}</a></p>
-            <p className={row}><MessageCircle className={icon} /><a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>
-            <p className={row}><Clock className={icon} />{contact.operatingHours}</p>
-            <div className="pt-4">
+            </div>}
+            {contact.email && <p className={row}><Mail className={icon} /><a href={`mailto:${contact.email}`} className="break-all">{contact.email}</a></p>}
+            {contact.whatsapp && <p className={row}><MessageCircle className={icon} /><a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p>}
+            {contact.operatingHours && <p className={row}><Clock className={icon} />{contact.operatingHours}</p>}
+            <p className="leading-relaxed">Tell us when you might travel, who is coming and one thing you want to do. We’ll reply by email with suggestions for your route.</p>
+            {siteConfig.hasSocials && <div className="pt-4">
               <h3 className="mb-3 font-display font-medium text-brand-950">Follow our journeys</h3>
               <SocialLinks tone="light" />
-            </div>
+            </div>}
           </div>
-          <div className="lg:col-span-2">
+          <div id="enquiry" className="order-first scroll-mt-24 lg:order-last lg:col-span-2">
             <EnquiryForm key={initialInterest} interest={initialInterest} />
           </div>
         </div>

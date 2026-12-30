@@ -15,7 +15,7 @@ export function SeasonPlanner({ initialMonth }: { initialMonth: number }) {
   const matches = destinations.filter((d) => isGoodMonth(d.bestTime, month));
 
   return (
-    <section className="screen bg-brand-950 py-20 text-white md:py-28">
+    <section id="seasons" className="scroll-mt-16 screen bg-brand-950 py-20 text-white md:py-28">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
@@ -58,7 +58,7 @@ export function SeasonPlanner({ initialMonth }: { initialMonth: number }) {
                 <Link href="/contact" className="font-semibold text-gold-300 underline">Ask us for a route</Link>.
               </p>
             )}
-            <ul className="grid gap-x-6 sm:grid-cols-2">
+            <ul className="grid max-h-[26rem] gap-x-6 overflow-y-auto pr-2 sm:grid-cols-2">
               {matches.map((d) => (
                 <li key={d.slug} className="border-b border-white/10">
                   <Link href={`/destinations/${d.slug}`} className="group flex items-center gap-4 py-3">
@@ -74,6 +74,7 @@ export function SeasonPlanner({ initialMonth }: { initialMonth: number }) {
                 </li>
               ))}
             </ul>
+            <Link className="mt-6 inline-block font-semibold text-gold-300 underline" href={"/tailor-made?month=" + months[month] + "#planner"}>Plan a trip in {months[month]}</Link>
           </div>
         </div>
       </Container>

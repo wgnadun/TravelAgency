@@ -5,9 +5,9 @@ import { getImage, type ImageKey } from "@/data/images";
 
 const experiences: { image: ImageKey; title: string; text: string; href: string }[] = [
   { image: "frescoes", title: "Ancient art", text: "The painted maidens of Sigiriya", href: "/destinations/sigiriya" },
-  { image: "riceAndCurry", title: "Island flavours", text: "Rice and curry in many forms", href: "/contact?interest=Cookery%20and%20village%20life" },
-  { image: "divers", title: "Under the sea", text: "Diving and snorkelling", href: "/contact?interest=Diving%20and%20snorkelling" },
-  { image: "surferSunset", title: "Ride the waves", text: "Surfing and sunsets", href: "/activities" },
+  { image: "riceAndCurry", title: "Island flavours", text: "Rice and curry in many forms", href: "/activities/cooking" },
+  { image: "divers", title: "Under the sea", text: "Diving and snorkelling", href: "/activities/snorkelling" },
+  { image: "surferSunset", title: "Ride the waves", text: "Surfing and sunsets", href: "/activities/surfing" },
 ];
 
 export function Experiences() {

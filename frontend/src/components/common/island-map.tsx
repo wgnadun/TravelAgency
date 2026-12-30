@@ -110,19 +110,19 @@ export function IslandMap({ inPage = false }: { inPage?: boolean }) {
               Twenty-five districts in nine provinces. Move over the map to reveal popular places. Point at one for a preview, then click to jump to its card.
               On a phone, tap once to preview and again to open.
             </p>
-            <ul className="mt-7 grid grid-cols-2 gap-2">
+            <ul className="mt-7 grid max-h-80 grid-cols-2 gap-2 overflow-y-auto pr-1">
               {destinations.map((place) => (
                 <li key={place.slug}>
                   <button
                     type="button"
                     {...interaction(place.slug)}
                     className={cn(
-                      "flex w-full items-center gap-2 rounded-full border px-4 py-2 text-left text-sm",
+                      "flex w-full items-center gap-2 rounded-full border px-2 py-2 text-left sm:px-4 text-sm",
                       active === place.slug ? "border-brand-700 bg-brand-700 text-white" : "border-stone-200 hover:border-brand-500 hover:bg-brand-50",
                     )}
                   >
                     <MapPin className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">{place.name}</span>
+                    <span className="text-xs sm:text-sm">{place.name}</span>
                   </button>
                 </li>
               ))}

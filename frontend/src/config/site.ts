@@ -1,40 +1,40 @@
+const phones = (process.env.NEXT_PUBLIC_PHONES || "").split(",").map((p) => p.trim()).filter(Boolean);
+const socials = {
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN || "",
+  facebook: process.env.NEXT_PUBLIC_FACEBOOK || "",
+  instagram: process.env.NEXT_PUBLIC_INSTAGRAM || "",
+  youtube: process.env.NEXT_PUBLIC_YOUTUBE || "",
+  tiktok: process.env.NEXT_PUBLIC_TIKTOK || "",
+};
+
 export const siteConfig = {
   name: "Ceylon Asiri",
   tagline: "Authentic Island Journeys",
   slogan: "Experience the Wonders of Ceylon",
-  description:
-    "Bespoke private tours, wildlife safaris, cultural journeys, and luxury wellness retreats in Sri Lanka. Tailor-made itineraries with private chauffeur guides and 24/7 concierge.",
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://serendibescapes.com",
+  description: "Private Sri Lanka tours shaped around your dates, from the spice gardens of Matale to the tea hills, ancient cities and beaches of the Indian Ocean.",
+  url: (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/$/, ""),
   ogImage: "/images/sigiriya_hero.jpg",
   contact: {
-    phones: ["+94 77 000 0001", "+94 76 000 0002", "+94 41 000 0003"],
-    primaryPhone: "+94 77 000 0001",
-    whatsapp: "+94 77 000 0000001",
-    email: "concierge@serendibescapes.com",
-    address: {
-      street: "74 Galle Face Terrace",
-      city: "Colombo 03",
-      country: "Sri Lanka",
-    },
-    sltdaLicense: "SLTDA/SQA/PRO/00482",
-    operatingHours: "24/7 Dedicated Concierge Service",
+    phones,
+    primaryPhone: phones[0],
+    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+    address: process.env.NEXT_PUBLIC_OFFICE_ADDRESS || "Sri Lanka",
+    sltdaLicense: process.env.NEXT_PUBLIC_SLTDA_LICENSE || "",
+    operatingHours: process.env.NEXT_PUBLIC_OFFICE_HOURS || "",
   },
   navItems: [
     { label: "Destinations", href: "/destinations" },
     { label: "Packages", href: "/packages" },
     { label: "Day Tours", href: "/day-tours" },
     { label: "Activities", href: "/activities" },
+    { label: "Ceylon Spices", href: "/spices" },
+    { label: "Travel Guide", href: "/travel-guide" },
     { label: "About Us", href: "/about" },
-    { label: "Contact Us", href: "/contact" },
+    { label: "Contact", href: "/contact" },
   ],
-  // Replace with your own profile URLs. An empty string hides that icon.
-  socials: {
-    linkedin: "https://linkedin.com",
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    youtube: "",
-    tiktok: "",
-  },
+  socials,
+  hasSocials: !!process.env.NEXT_PUBLIC_WHATSAPP || Object.values(socials).some(Boolean),
 };
 
 export type SiteConfig = typeof siteConfig;

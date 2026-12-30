@@ -1,6 +1,6 @@
 import { PageHero } from "@/components/common/page-hero";
 import { Band } from "@/components/common/blocks";
-import { siteConfig } from "@/config/site";
+import Link from "next/link";
 
 export function LegalPage({ title, sections }: { title: string; sections: [string, string][] }) {
   return (
@@ -15,7 +15,7 @@ export function LegalPage({ title, sections }: { title: string; sections: [strin
             </section>
           ))}
           <p className="text-sm text-stone-600">
-            Questions? Email <a className="underline" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.
+            Questions? <Link href="/contact#enquiry" className="underline">Contact Ceylon Asiri</Link>.
           </p>
         </div>
       </Band>
